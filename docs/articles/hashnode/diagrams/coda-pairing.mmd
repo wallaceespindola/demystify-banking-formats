@@ -1,0 +1,17 @@
+%% How CodaParser handles each record (examples/src/main/java/.../CodaParser.java)
+flowchart TB
+    L["Next line"] --> LEN{"128 characters?"}
+    LEN -- no --> E1["IllegalArgumentException"]
+    LEN -- yes --> T{"Record type"}
+    T -- "1" --> OB["Read opening balance"]
+    T -- "21" --> F1["Pending movement?<br/>add it without counterparty"] --> P["New pending movement<br/>amount, entry date, reference"]
+    T -- "23" --> H{"Pending movement?"}
+    H -- no --> E2["IllegalArgumentException<br/>23 without a preceding 21"]
+    H -- yes --> A["Add entry with counterparty<br/>clear pending"]
+    T -- "8" --> F2["Pending movement?<br/>add it without counterparty"] --> CB["Read closing balance"]
+    T -- "0, 22, 3x, 4, 9" --> S["Skip"]
+
+    classDef err fill:#fef2f2,color:#7f1d1d,stroke:#dc2626
+    classDef keep fill:#ecfdf9,color:#0b1530,stroke:#14b8a6
+    class E1,E2 err
+    class P,A,OB,CB keep

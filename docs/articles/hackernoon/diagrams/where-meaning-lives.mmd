@@ -1,0 +1,19 @@
+flowchart TB
+    Q{"Where does the meaning of a field live?"}
+
+    Q --> CODA["CODA statement<br/>fixed positions in a 128-character record<br/>defined in the public Febelfin spec"]
+    Q --> CAMT["camt.053 statement<br/>named XML elements<br/>Nm, Ref, Amt, CdtDbtInd"]
+    Q --> MT940["MT940 :86:<br/>free text<br/>split by one bank's own rules"]
+    Q --> MT103["MT103 from a pacs.008<br/>lines of 35 characters<br/>cut silently unless the translator reports it"]
+
+    CODA --> SPEC(["A program knows where to look"])
+    CAMT --> SPEC
+    MT940 --> GUESS(["A program has to guess or lose data"])
+    MT103 --> GUESS
+
+    classDef clear fill:#ecfdf9,color:#0b1530,stroke:#14b8a6
+    classDef risky fill:#f1f5f9,color:#1e293b,stroke:#64748b,stroke-dasharray: 4 3
+    classDef q fill:#0f766e,color:#ffffff,stroke:#0f766e
+    class CODA,CAMT,SPEC clear
+    class MT940,MT103,GUESS risky
+    class Q q

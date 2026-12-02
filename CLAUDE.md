@@ -17,7 +17,9 @@ research notes. Keep `README.md`, the articles and the slides consistent with th
 - `docs/diagrams/`: shared diagram sources (`.mmd`, `.puml`) with rendered PNGs; article copies derive from these.
 - `examples/`: Java 25 Maven module, JDK only. `CodaParser`, `Mt940Parser`, `Camt053Parser` map to one
   `Statement` record; `Pacs008ToMt103` shows what MT loses. Tests read `../docs/samples`.
-- `docs/articles/<platform>/`: `article.md`, banner, `diagrams/`. Each platform has its own angle and title.
+- `docs/articles/<platform>/`: `article.md`, banner, `diagrams/`, `images/` (one credited Unsplash photo where
+  present). Nine platforms: devto, dzone, medium, linkedin, substack, infoq, javapro, hashnode, hackernoon. Each has
+  its own angle and title; Hashnode and HackerNoon are originals there (no canonical URL).
 - `docs/presentations/`: Marp `slides.md`, PDF, editable PPTX built by `build_pptx.py`, `GOOGLE_SLIDES.md`.
 - `docs/glossary.md`: every acronym used in any Markdown file. Add a row when you introduce a new one.
 

@@ -1,6 +1,6 @@
 # Series outline
 
-One idea, seven angles: banking formats are layers of one stack, not competing standards. Every article links
+One idea, nine angles: banking formats are layers of one stack, not competing standards. Every article links
 <https://github.com/wallaceespindola/demystify-banking-formats>, uses the story and facts in
 [../spec/PRD-banking-formats-map.md](../spec/PRD-banking-formats-map.md), and copies snippets verbatim from
 `docs/samples/` and `examples/`. Titles and angles differ; no paragraph is shared between platforms.
@@ -14,6 +14,8 @@ One idea, seven angles: banking formats are layers of one stack, not competing s
 | Substack | Keep one statement model, whatever the bank sends | Code & Coffee habit note: one canonical model, adapters per format; coffee-length | `Statement` record, `make run` line | own small adapter sketch |
 | InfoQ | From Fixed-Width Files to ISO 20022: How Banking Message Standards Converged | Trend and pattern analysis for architects: history with dated sources, the layered model, the translation-loss risk, where it goes (structured addresses, PSD3/PSR, APIs) | one short pacs.008 vs MT103 comparison | own original: convergence timeline, own original layer model |
 | JavaPro | Three statement formats, one Java model: parsing CODA, MT940 and camt.053 in Java 25 | Code walkthrough: records, switch with patterns, positions vs tags vs XML, XXE, tests; then pacs.008 to MT103 loss report | full listings from `examples/` | own original class diagram, own original parse-flow diagram |
+| Hashnode | What three bank statement parsers taught me about CODA, MT940 and camt.053 | Build log, first person: the dead ends in the first version (CODA 21/23 pairing, multi-line `:86:`, value versus entry date, nested camt.053 amounts) and the tests that pin each fix; original on Hashnode, no canonical | `CodaParser`, `Mt940Parser`, `Camt053Parser` excerpts, the regression tests, `EXPECTED` | own CODA record-handling flowchart |
+| HackerNoon | The bank file everyone calls legacy is the most honest one | Story-driven contrarian take: open a 128-character CODA line, then argue that free text (`:86:`) and silent truncation (pacs.008 to MT103) are the real risk, not age; original on HackerNoon | CODA records 21/23, `:86:` line, pacs.008 `Cdtr`, MT103 `:59:` and loss report | own "where meaning lives" flowchart |
 
 The deck (`docs/presentations/slides.md`) follows the Dev.to and InfoQ structure: the stack, one payment, the
 samples, the code, the pitfalls.

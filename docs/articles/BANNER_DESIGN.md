@@ -19,6 +19,8 @@ platform gets its own palette and at most three words on the calm left side:
 | DZone | `dzone/banner.jpg` | 1200 x 628, JPEG about 110 KB | electric | Side by side |
 | InfoQ | `infoq/banner.jpg` | 1024 x 768, JPEG | nebula | Formats converge |
 | JavaPro | `javapro/banner.png` | 1200 x 630 | lagoon | Parse once |
+| Hashnode | `hashnode/banner.png` | 1600 x 840 (cover) | sunset | Build log |
+| HackerNoon | `hackernoon/banner.png` | 1400 x 600 (featured image) | matrix | Read the columns |
 
 The README banner (`docs/images/banner.png`, 1280 x 400) uses the same topic without words.
 

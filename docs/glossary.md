@@ -134,9 +134,9 @@ sorted alphabetically. When you introduce a new one, add a row here.
 | PSR | Payment Services Regulation | Companion regulation to PSD3 |
 | QSealC | Qualified electronic Seal Certificate | eIDAS certificates that identify PSD2 TPPs |
 | QWAC | Qualified Website Authentication Certificate | eIDAS certificates that identify PSD2 TPPs |
+| RC | Reversal of credit (MT940 `:61:` mark) | Treated as a debit by `Mt940Parser` |
 | RCDT | ISO 20022 bank transaction family: received credit transfers | Bank transaction code in the camt.053 sample |
 | RCUR | Recurring direct debit (sequence type) | Code or record type that appears in the samples |
-| RC | Reversal of credit (MT940 `:61:` mark) | Treated as a debit by `Mt940Parser` |
 | RD | Reversal of debit (MT940 `:61:` mark) | Treated as a credit by `Mt940Parser`; `RC` is a reversal of credit |
 | REST | Representational state transfer | Style of the PSD2 APIs |
 | RH | Rendicontazione (CBI reporting record set) | Italian statement file, written CBI RH |
@@ -165,6 +165,7 @@ sorted alphabetically. When you introduce a new one, add a row here.
 | UETR | Unique end-to-end transaction reference | The gpi UUID in pacs.008 and in MT103 field 121 |
 | UK | United Kingdom | CHAPS and UK Open Banking |
 | UML | Unified Modeling Language | The PlantUML class diagram in the JavaPro article |
+| URL | Uniform Resource Locator | Repository and source links; Hashnode and HackerNoon originals have no canonical URL |
 | US | United States | Fedwire and BAI2 |
 | USD | US dollar (ISO 4217) | Currency of the ACME to GLOBEX payment |
 | UTF | Unicode Transformation Format | UTF-8 is the ISO 20022 XML encoding; MT uses the narrower Swift X character set |
