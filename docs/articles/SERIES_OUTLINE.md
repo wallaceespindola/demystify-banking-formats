@@ -18,5 +18,5 @@ One idea, nine angles: banking formats are layers of one stack, not competing st
 | HackerNoon | The bank file everyone calls legacy is the most honest one | Story-driven contrarian take: open a 128-character CODA line, then argue that free text (`:86:`) and silent truncation (pacs.008 to MT103) are the real risk, not age; original on HackerNoon | CODA records 21/23, `:86:` line, pacs.008 `Cdtr`, MT103 `:59:` and loss report | own "where meaning lives" flowchart |
 
 The Speaker Deck talk, "Demystifying Banking Formats" (`docs/presentations/slides.md`, 24 slides; upload title and
-description in [GOOGLE_SLIDES.md](../presentations/GOOGLE_SLIDES.md)), follows the Dev.to and InfoQ structure: the stack, one payment, the
-samples, the code, the pitfalls.
+description in [GOOGLE_SLIDES.md](../presentations/GOOGLE_SLIDES.md)), follows the Dev.to and InfoQ structure: the
+stack, one payment, the samples, the code, the pitfalls.
