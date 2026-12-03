@@ -45,7 +45,22 @@ Open `demystify-banking-formats.pptx` in Keynote (**File > Open**). The slides a
 
 ## Speaker Deck
 
-Speaker Deck takes PDF only. Sign in at [speakerdeck.com](https://speakerdeck.com), click **New Deck**, upload `demystify-banking-formats.pdf`, add a title and description, then publish. The PDF is exported from the Marp deck (`slides.md`) and has the same 24 slides.
+Speaker Deck takes PDF only. Sign in at [speakerdeck.com](https://speakerdeck.com), click **New Deck**, set the visibility, upload `demystify-banking-formats.pdf`, fill in the fields below, review the deck, then publish. The PDF is exported from the Marp deck (`slides.md`) and has the same 24 slides.
+
+- **Title:** Demystifying Banking Formats
+- **Category:** Technology
+- **Language:** English
+- **Visibility:** Only me, set before choosing the file (the form defaults to public), until the deck is reviewed
+
+**Description:**
+
+```text
+ISO 20022, pain, pacs, camt, MT, MX, CBPR+, CGI-MP, CODA and PSD2 look like competing formats the first time you work on payments. They are layers of one stack, and each one answers a different question. Knowing which layer a question belongs to makes it easier to pick a library, plan a migration or read a bank file.
+
+The talk follows one payment and one bank statement through every layer, with the actual files: pain.001, pacs.008, MT103, CODA, MT940 and camt.053. It shows what gets lost when a pacs.008 is translated back to MT103, and how a small Java 25 module reads three statement formats into one record. It closes with common pitfalls and the dates worth knowing.
+
+Code and examples: https://github.com/wallaceespindola/demystify-banking-formats
+```
 
 ## Marp alternative (HTML / PDF)
 
