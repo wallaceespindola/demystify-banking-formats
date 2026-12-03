@@ -8,7 +8,7 @@ description: pain, pacs, camt, MT, CODA and PSD2 APIs compared as integration co
 
 # Bank formats compared: a solution architect's view
 
-![Abstract banner with light ribbons converging into one bright knot and the words One stack](banner.png)
+![Abstract banner with light ribbons converging into one bright knot and the words Formats as contracts](banner.png)
 
 A typical bank integration puts several formats on one diagram: the ERP exports pain.001, one bank returns MT940, the Belgian bank offers CODA or camt.053, and there's a PSD2 API for account data. As a solution architect I look at each of them as an integration contract. What data can it carry, which identifiers survive, how do I validate it and where does it enter the system?
 

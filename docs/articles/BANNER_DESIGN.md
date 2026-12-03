@@ -14,7 +14,7 @@ platform gets its own palette and at most three words on the calm left side:
 | --- | --- | --- | --- | --- |
 | Dev.to | `devto/banner.png` | 1000 x 420 | borealis | Read the formats |
 | Medium | `medium/banner.png` | 1200 x 627 | solar | Layers, not rivals |
-| LinkedIn | `linkedin/banner.png` | 1920 x 1080 | oceanic | One stack |
+| LinkedIn | `linkedin/banner.png` | 1920 x 1080 | oceanic | Formats as contracts |
 | Substack | `substack/banner.png` | 1200 x 630 | candy | Keep one model |
 | DZone | `dzone/banner.jpg` | 1200 x 628, JPEG about 110 KB | electric | Side by side |
 | InfoQ | `infoq/banner.jpg` | 1024 x 768, JPEG | nebula | Formats converge |
