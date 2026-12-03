@@ -12,7 +12,7 @@ description: pain, pacs, camt, MT, CODA and PSD2 APIs compared as integration co
 
 A typical bank integration puts several formats on one diagram: the ERP exports pain.001, one bank returns MT940, the Belgian bank offers CODA or camt.053, and there's a PSD2 API for account data. As a solution architect I look at each of them as an integration contract. What data can it carry, which identifiers survive, how do I validate it and where does it enter the system?
 
-This article compares the formats on those points, with short extracts from real sample files, and ends with the choices I'd make. The samples and the Java 25 code behind it are in [demystify-banking-formats on GitHub](https://github.com/wallaceespindola/demystify-banking-formats).
+This article compares the formats on those points, with short extracts from the repo's sample files, and ends with the choices I'd make. Those samples and the Java 25 code behind them are in [demystify-banking-formats on GitHub](https://github.com/wallaceespindola/demystify-banking-formats).
 
 ## Compare contracts that do the same job
 
@@ -33,7 +33,7 @@ The same 250.00 EUR credit shows how differently three contracts carry one refer
 ```
 
 - **CODA:** meaning comes from the position, as defined in the [Febelfin specification](https://febelfin.be/media/pages/publicaties/2023/febelfin-standaarden-voor-online-bankieren/5d601609cd-1754302976/standard-coda-2.7-en.pdf). Amounts are 15 digits with three implied decimals, and one movement spans several records, so the parser keeps state. It's deterministic, but Belgian only.
-- **MT940:** balances and amounts sit in tags with a fixed syntax. The counterparty and the reference sit in `:86:`, which is free text, so the real contract is the format plus one bank's dialect. Plan one rule set per bank.
+- **MT940:** balances and amounts sit in tags with a fixed syntax. The counterparty and the structured reference sit in `:86:`, which is free text (`:61:` has only short reference subfields), so the real contract is the format plus one bank's dialect. Plan one rule set per bank.
 - **camt.053:** amount, sign, counterparty, structured reference and end-to-end reference each have an element. The parser is generic across banks as long as they fill those elements, and the price is larger files and several message versions in use.
 
 If I can choose, I take camt.053. Larger files and version handling are problems I can solve once for all banks, which isn't true of `:86:` rules or a national record layout.
@@ -50,7 +50,7 @@ pacs.008 carries the transfer between banks with separate fields for names, addr
   - EndToEndId INV-2026-0042 has no MT103 field (kept only if the bank maps it to :70:)
 ```
 
-The lost zero turns building 1200 into 120, and the receiving system can't tell. So if a translation has to stay, make it return its losses and decide who handles them. Swift [ended the MT and ISO 20022 coexistence for cross-border payment instructions on 22 November 2025](https://www.swift.com/insights/news/iso-20022-bytes-payments-journey-continues), and I wouldn't design anything new around MT103 for that traffic.
+This translator gives the name, street and town one line each, so the lost zero turns building 1200 into 120 and nothing in its MT103 shows the cut. Other translation rules split or mark text differently, but the space is still limited. So if a translation has to stay, make it return its losses and decide who handles them. Swift [ended the MT and ISO 20022 coexistence for cross-border payment instructions on 22 November 2025](https://www.swift.com/insights/news/iso-20022-bytes-payments-journey-continues), and I wouldn't design anything new around MT103 for that traffic.
 
 ![Whiteboard with orange and blue sticky notes arranged in columns](images/whiteboard-notes.jpg)
 
@@ -103,7 +103,7 @@ Same statement in all three formats: true
 
 ## Where this comparison stops
 
-The samples are trimmed and the parsers are teaching code: one statement per file, one `:86:` dialect, DOM instead of streaming. They don't run the three validation gates, and `Statement` keeps only the structured reference, so a real model needs the identifier columns above. I have no volume or error figures to share, so size your own files before choosing a parser. What your bank offers and what your ERP imports can also overrule the cleaner design.
+The samples are trimmed and the parsers are teaching code: one statement per file, one `:86:` dialect, DOM instead of streaming. `Pacs008ToMt103` is a teaching example too, not a CBPR+ translator. The parsers don't run the three validation gates, and `Statement` keeps only the structured reference, so a real model needs the identifier columns above. I have no volume or error figures to share, so size your own files before choosing a parser. What your bank offers and what your ERP imports can also overrule the cleaner design.
 
 ## Wrapping up
 
