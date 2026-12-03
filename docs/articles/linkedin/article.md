@@ -24,25 +24,105 @@ ISO 20022 is the model behind pain, pacs and camt. CBPR+ (cross-border, bank to 
 
 ## Statement formats: position, tag or element
 
-The same 250.00 EUR credit shows how differently three contracts carry one reference. Here it is in CODA (first 77 of 128 characters), MT940 and camt.053:
+Here is the same 250.00 EUR credit from DUPONT SA in three contracts, trimmed from the samples.
+
+**CODA** uses the position in a 128-character line (both lines are cut here; record 21 continues with the entry date in positions 116 to 121):
 
 ```text
 21000100000000000000000000000000000000000250000241126001500001101123456789002
-:86:DUPONT SA +++123/4567/89002+++
-<Ref>123456789002</Ref>
+2300010000BE71096123456769                     DUPONT SA
 ```
 
-- **CODA:** meaning comes from the position, as defined in the [Febelfin specification](https://febelfin.be/media/pages/publicaties/2023/febelfin-standaarden-voor-online-bankieren/5d601609cd-1754302976/standard-coda-2.7-en.pdf). Amounts are 15 digits with three implied decimals, and one movement spans several records, so the parser keeps state. It's deterministic, but Belgian only.
-- **MT940:** balances and amounts sit in tags with a fixed syntax. The counterparty and the structured reference sit in `:86:`, which is free text (`:61:` has only short reference subfields), so the real contract is the format plus one bank's dialect. Plan one rule set per bank.
-- **camt.053:** amount, sign, counterparty, structured reference and end-to-end reference each have an element. The parser is generic across banks as long as they fill those elements, and the price is larger files and several message versions in use.
+Record 21 holds the amount in positions 33 to 47 (15 digits, three implied decimals) and the structured reference in 66 to 77, after the type code `101`. Record 23 adds the counterparty, so the parser keeps state between lines. The [Febelfin specification](https://febelfin.be/media/pages/publicaties/2023/febelfin-standaarden-voor-online-bankieren/5d601609cd-1754302976/standard-coda-2.7-en.pdf) defines every position. It's deterministic, but Belgian only.
+
+**MT940** uses tags:
+
+```text
+:60F:C261123EUR1000,00
+:61:2611241124CR250,00NTRFNONREF//0000000000000001
+:86:DUPONT SA +++123/4567/89002+++
+:62F:C261124EUR1250,00
+```
+
+`:60F:` opens the statement and `:62F:` closes it. `:61:` packs value date, entry date, credit mark (`C`), funds code (`R`, from EUR), amount, type and two short references. The counterparty and the structured reference sit in `:86:`, which is free text, so the real contract is the format plus one bank's dialect. Plan one rule set per bank.
+
+**camt.053** uses elements:
+
+```xml
+<Ntry>
+  <Amt Ccy="EUR">250.00</Amt>
+  <CdtDbtInd>CRDT</CdtDbtInd>
+  ...
+  <BookgDt><Dt>2026-11-24</Dt></BookgDt>
+  ...
+  <NtryDtls>
+    <TxDtls>
+      <Refs><EndToEndId>INV-2026-001</EndToEndId></Refs>
+      <RltdPties>
+        <Dbtr><Pty><Nm>DUPONT SA</Nm></Pty></Dbtr>
+      </RltdPties>
+      <RmtInf>
+        <Strd>
+          <CdtrRefInf>
+            <Ref>123456789002</Ref>
+          </CdtrRefInf>
+        </Strd>
+      </RmtInf>
+    </TxDtls>
+  </NtryDtls>
+</Ntry>
+```
+
+Status, value date, transaction code, debtor account and reference type are left out here, but each has its own element too. The parser is generic across banks as long as they fill those elements, and the price is larger files and several message versions in use. camt.052 and camt.054 use the same kind of `Ntry` for intraday reports and notifications.
 
 If I can choose, I take camt.053. Larger files and version handling are problems I can solve once for all banks, which isn't true of `:86:` rules or a national record layout.
 
 ## Payment formats: what survives the conversion
 
-pain.001 has three levels: the file (`GrpHdr`), the batch (`PmtInf`, one debtor account and execution date) and the single transfer (`CdtTrfTxInf`). Control sums exist on the file and the batch, while pain.002 can report a status for the file, a batch or a single transfer, so your internal payment model needs all three levels.
+**pain.001** is the order from the ERP, with three levels (trimmed):
 
-pacs.008 carries the transfer between banks with separate fields for names, address parts and remittance data. MT103 has lines of 35 characters and a limited character set. That capacity gap is an architecture concern wherever an internal system still expects MT. The repo's translator reports it as data (three of the five lines):
+```xml
+<GrpHdr>
+  <MsgId>ACME-20261124-01</MsgId>
+  <CtrlSum>12500.00</CtrlSum>
+</GrpHdr>
+<PmtInf>
+  <PmtInfId>BATCH-01</PmtInfId>
+  <ReqdExctnDt><Dt>2026-11-24</Dt></ReqdExctnDt>
+  <DbtrAcct><Id><IBAN>BE68539007547034</IBAN></Id></DbtrAcct>
+  <CdtTrfTxInf>
+    <PmtId><EndToEndId>INV-2026-0042</EndToEndId></PmtId>
+    <Amt><InstdAmt Ccy="USD">12500.00</InstdAmt></Amt>
+  </CdtTrfTxInf>
+</PmtInf>
+```
+
+`GrpHdr` is the file, `PmtInf` the batch (one debtor account and execution date) and `CdtTrfTxInf` the transfer. Control sums can appear on the file and the batch (the sample has only the first), while pain.002 can report a status for the file, a batch or a single transfer, so your internal payment model needs all three levels.
+
+**pacs.008** carries the transfer between banks. This is the content of its `Cdtr` element (the account is next to it, in `CdtrAcct`):
+
+```xml
+<Nm>Globex Corporation International Holdings LLC</Nm>
+<PstlAdr>
+  <StrtNm>North Industrial Park Boulevard</StrtNm>
+  <BldgNb>1200</BldgNb>
+  <PstCd>62701</PstCd>
+  <TwnNm>Springfield</TwnNm>
+  <CtrySubDvsn>IL</CtrySubDvsn>
+  <Ctry>US</Ctry>
+</PstlAdr>
+```
+
+**MT103** has lines of 35 characters and a limited character set. The same creditor, translated by the repo's `Pacs008ToMt103`:
+
+```text
+:59:/123456789
+Globex Corporation International Ho
+North Industrial Park Boulevard 120
+62701 Springfield IL US
+```
+
+That capacity gap is an architecture concern wherever an internal system still expects MT. The translator reports it as data (three of the five lines):
 
 ```text
   - :59: name truncated, lost "ldings LLC"
@@ -86,6 +166,18 @@ It also matches elements by local name, so a new camt.053 version doesn't break 
 
 PSD2 is [a directive](https://eur-lex.europa.eu/eli/dir/2015/2366/oj), and it covers payment initiation as well as account data. The contract is each bank's implementation of an API standard such as Berlin Group NextGenPSD2 or STET: JSON over HTTPS, with field names borrowed from ISO 20022. Architecturally it's request and response with consent, certificates and strong customer authentication, while statements are batch files that close a day.
 
+The pain.001 payment above, as a Berlin Group style response shows it (trimmed):
+
+```json
+"endToEndId": "INV-2026-0042",
+"bookingDate": "2026-11-24",
+"transactionAmount": { "currency": "USD", "amount": "-12500.00" },
+"creditorName": "GLOBEX CORP",
+"remittanceInformationUnstructured": "INV-2026-0042"
+```
+
+The creditor name is shorter than in the pain.001, so match on `endToEndId`, not on names.
+
 Access is for licensed providers, so an ERP normally goes through one. I'd use the API for on-demand account data and keep the statement as the record for bookkeeping.
 
 ## The choices I'd make
@@ -113,7 +205,7 @@ Which of these formats gives your architecture the most trouble today? Let me kn
 
 ---
 
-**Examples repository:** every example in this article (the statement and payment samples, the Java parsers, the MT103 loss report and the diagram) is in <https://github.com/wallaceespindola/demystify-banking-formats>.
+**Examples repository:** every example in this article (the pain.001, pacs.008, CODA, MT940 and camt.053 samples, the PSD2 response, the Java parsers, the MT103 loss report and the diagram) is in <https://github.com/wallaceespindola/demystify-banking-formats>.
 
 Need more tech insights?
 Check out my GitHub, LinkedIn, and Speaker Deck.
