@@ -130,7 +130,7 @@ sorted alphabetically. When you introduce a new one, add a row here.
 | PPTX | PowerPoint Open XML presentation | Editable deck for PowerPoint, Keynote and Google Slides |
 | PRD | Product requirements document | `docs/spec/PRD-banking-formats-map.md` |
 | PSD2 | Second Payment Services Directive | Directive (EU) 2015/2366; opened account access APIs |
-| PSD3 | Third Payment Services Directive | Provisionally agreed on 27 November 2025, not yet in force when checked |
+| PSD3 | Third Payment Services Directive | Provisionally agreed on 27 November 2025, Council first-reading position on 29 October 2026, not yet in force when checked |
 | PSR | Payment Services Regulation | Companion regulation to PSD3 |
 | QSealC | Qualified electronic Seal Certificate | eIDAS certificates that identify PSD2 TPPs |
 | QWAC | Qualified Website Authentication Certificate | eIDAS certificates that identify PSD2 TPPs |

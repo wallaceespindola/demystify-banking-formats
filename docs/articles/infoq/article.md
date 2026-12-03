@@ -171,7 +171,7 @@ Moving the deadline does not reduce the work. Most of the effort behind structur
 
 ### PSD3 and PSR: agreed, not yet in force
 
-PSD3 and the Payment Services Regulation (PSR) reached a [provisional political agreement on 27 November 2025](https://www.nortonrosefulbright.com/en/knowledge/publications/cedd39c6/psd3-and-psr-from-provisional-agreement-to-2026-readiness), followed by Council and ECON approvals in spring 2026. Formal adoption and publication in the Official Journal had not been confirmed when the facts for this article were checked, so the accurate status is "agreed, not yet in force". In the layer model, these texts sit where PSD2 sits: they govern access and obligations, not syntax. Their effect on message formats is indirect, through the APIs and checks that providers build to comply.
+PSD3 and the Payment Services Regulation (PSR) reached a [provisional political agreement on 27 November 2025](https://www.nortonrosefulbright.com/en/knowledge/publications/cedd39c6/psd3-and-psr-from-provisional-agreement-to-2026-readiness), followed by Council and ECON approvals in spring 2026. The Council adopted its first-reading positions on both the [regulation](https://data.consilium.europa.eu/doc/document/ST-8543-2026-REV-1/en/pdf) and the [directive](https://data.consilium.europa.eu/doc/document/ST-8535-2026-REV-1/en/pdf) on 29 October 2026. Parliament's vote and publication in the Official Journal were still to come when the facts for this article were checked, so the accurate status is "agreed, not yet in force". In the layer model, these texts sit where PSD2 sits: they govern access and obligations, not syntax. Their effect on message formats is indirect, through the APIs and checks that providers build to comply.
 
 Verification of Payee is a useful precedent for that indirect effect. It is a regulatory obligation that defines no format, yet it depends on the payee name being available and comparable, which again comes back to party data quality.
 
@@ -207,6 +207,8 @@ For architects, the pattern translates into a few concrete choices: one canonica
 - Swift, [ISO 20022 FAQ: removal of unstructured address](https://www.swift.com/standards/iso-20022/iso-20022-faqs/iso-20022-removal-unstructured-address)
 - Febelfin, [Standard CODA 2.7](https://febelfin.be/media/pages/publicaties/2023/febelfin-standaarden-voor-online-bankieren/5d601609cd-1754302976/standard-coda-2.7-en.pdf)
 - Norton Rose Fulbright, [PSD3 and PSR: from provisional agreement to 2026 readiness](https://www.nortonrosefulbright.com/en/knowledge/publications/cedd39c6/psd3-and-psr-from-provisional-agreement-to-2026-readiness)
+- Council of the European Union, [first-reading position on the PSR, document 8543/1/26](https://data.consilium.europa.eu/doc/document/ST-8543-2026-REV-1/en/pdf)
+- Council of the European Union, [first-reading position on PSD3, document 8535/1/26](https://data.consilium.europa.eu/doc/document/ST-8535-2026-REV-1/en/pdf)
 - ECB, [T2 goes live, 21 March 2023](https://www.ecb.europa.eu/press/pr/date/2023/html/ecb.pr230321~f5c7bddf6d.en.html)
 - Bank of England, [CHAPS transitions to ISO 20022, June 2023](https://www.bankofengland.co.uk/news/2023/june/chaps-transitions-to-latest-global-financial-messaging-standard)
 - EUR-Lex, [Directive (EU) 2015/2366 (PSD2)](https://eur-lex.europa.eu/eli/dir/2015/2366/oj)

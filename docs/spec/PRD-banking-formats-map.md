@@ -59,7 +59,7 @@ The Java 25 module in [`examples/`](../../examples) (JDK only, JUnit 5 tests):
 
 `make examples` builds and tests it, `make run` prints the output.
 
-## Facts the articles may state (checked 2026-11-27)
+## Facts the articles may state (checked 2026-11-27; PSD3/PSR row 2026-12-03)
 
 Only these dates and versions go into articles. Anything else needs a source first.
 
@@ -73,7 +73,7 @@ Only these dates and versions go into articles. Anything else needs a source fir
 | In August 2026 Swift accepted a community request to extend the structured address migration; the deferred SR 2026 release moves to 12 June 2027, and the address timing is under consultation (update expected by December 2026) | Confirmed; final address date open | [Swift news](https://www.swift.com/news-events/news/swift-accepts-community-request-extend-structured-address-migration-iso-20022-payment-messages), [Finextra](https://www.finextra.com/newsarticle/48318/swift-accepts-request-to-extend-structured-address-migration-for-iso-20022-messages) |
 | camt.052, camt.053 and camt.054 are excluded from the CBPR+ structured address rule | Per Swift FAQ | [Swift FAQ](https://www.swift.com/standards/iso-20022/iso-20022-faqs/iso-20022-removal-unstructured-address) |
 | Current CODA specification is version 2.7 (2.6 dated February 2018) | Documents found on Febelfin's site | [Febelfin CODA 2.7](https://febelfin.be/media/pages/publicaties/2023/febelfin-standaarden-voor-online-bankieren/5d601609cd-1754302976/standard-coda-2.7-en.pdf) |
-| PSD3 and the Payment Services Regulation (PSR): provisional political agreement on 27 November 2025; Council and ECON approvals in spring 2026; formal adoption and Official Journal publication not confirmed when checked | Say "agreed, not yet in force" | [Norton Rose Fulbright](https://www.nortonrosefulbright.com/en/knowledge/publications/cedd39c6/psd3-and-psr-from-provisional-agreement-to-2026-readiness) |
+| PSD3 and the Payment Services Regulation (PSR): provisional political agreement on 27 November 2025; Council and ECON approvals in spring 2026; Council position at first reading adopted on 29 October 2026; Parliament's vote and Official Journal publication still to come when checked | Say "agreed, not yet in force" | [Norton Rose Fulbright](https://www.nortonrosefulbright.com/en/knowledge/publications/cedd39c6/psd3-and-psr-from-provisional-agreement-to-2026-readiness), Council first-reading positions on the [PSR](https://data.consilium.europa.eu/doc/document/ST-8543-2026-REV-1/en/pdf) and [PSD3](https://data.consilium.europa.eu/doc/document/ST-8535-2026-REV-1/en/pdf) |
 | PSD2 is Directive (EU) 2015/2366 | Confirmed | [EUR-Lex](https://eur-lex.europa.eu/eli/dir/2015/2366/oj) |
 | Verification of Payee is mandatory for euro credit transfers in the eurozone since 9 October 2025 (Instant Payments Regulation (EU) 2024/886) | Confirmed | [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2024/886/oj) |
 

@@ -473,7 +473,7 @@ The fintech sees the same payment, with the same EndToEndId, through a different
 PSD2 gets mixed into this conversation a lot, as if it were the new format. It isn't. It's a directive that forced banks to let licensed third parties read accounts and initiate payments.
 The directive doesn't define an API. Market standards do: Berlin Group NextGenPSD2 in most of the EU, STET in France, and UK Open Banking under its own regime.
 They're REST and JSON, but look at the field names: endToEndId, creditorName. The data comes from ISO 20022.
-PSD3 and the Payment Services Regulation reached a provisional political agreement on 27 November 2025. When I checked, formal adoption and publication weren't confirmed, so: agreed, not yet in force.
+PSD3 and the Payment Services Regulation reached a provisional political agreement on 27 November 2025. The Council adopted its first-reading positions on 29 October 2026. When I checked, Parliament's vote and publication were still to come, so: agreed, not yet in force.
 -->
 
 ---
