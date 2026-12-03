@@ -1,0 +1,12 @@
+%%{init: {"theme": "base", "fontFamily": "Helvetica, Arial, sans-serif", "flowchart": {"wrappingWidth": 340, "nodeSpacing": 22, "rankSpacing": 70}, "themeVariables": {"fontSize": "18px", "fontFamily": "Helvetica, Arial, sans-serif", "primaryColor": "#e8f1fb", "primaryBorderColor": "#1f5f99", "primaryTextColor": "#10263d", "lineColor": "#1f5f99"}}}%%
+flowchart LR
+    J1["Company asks its bank to pay"] --> I1["<b>pain.001</b><br/>answered by pain.002"]
+    J2["Bank pays another bank"] --> I2["<b>pacs.008</b><br/>called MX on Swift"] -- "replaces" --> L2["MT103"]
+    J3["Bank reports during the day"] --> I3["<b>camt.052 and camt.054</b><br/>report and notification"] -- "replace" --> L3["MT942, MT900, MT910"]
+    J4["Bank sends the daily statement"] --> I4["<b>camt.053</b><br/>end-of-day statement"] -- "replaces" --> L4["MT940, CODA,<br/>CFONB 120, Norma 43,<br/>CBI RH"]
+    J5["Licensed app reads an account"] --> I5["<b>PSD2 account API</b><br/>JSON over HTTPS"]
+
+    classDef legacy fill:#f1f5f9,color:#1e293b,stroke:#64748b,stroke-dasharray: 4 3
+    classDef iso fill:#1f5f99,color:#ffffff,stroke:#1f5f99
+    class L2,L3,L4 legacy
+    class I1,I2,I3,I4,I5 iso

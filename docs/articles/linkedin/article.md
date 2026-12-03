@@ -3,101 +3,125 @@ author: Wallace Espindola
 email: wallace.espindola@gmail.com
 linkedin: https://www.linkedin.com/in/wallaceespindola/
 github: https://github.com/wallaceespindola/
-description: The Swift MT coexistence for payment instructions is over, but statement files and address data still need decisions. What a tech lead should inventory, model, own, measure and pilot next.
+description: A practical comparison of pain, pacs, camt, MT, CODA and PSD2 APIs. What each banking format is good for, where it falls short and which one to pick for the job.
 ---
 
-# The MT deadline passed. Your reporting stack probably didn't move
+# Bank formats compared: what each one is good for
 
 ![Abstract banner with light ribbons converging into one bright knot and the words One stack](banner.png)
 
-On 22 November 2025 the coexistence period for MT and ISO 20022 cross-border payment instructions on Swift came to an end, as [Swift's own update on the migration](https://www.swift.com/insights/news/iso-20022-bytes-payments-journey-continues) records. For many payment teams that date was the project: budgets, steering committees and test cycles all pointed at it. Then it passed, and I suspect plenty of those programs wound down with it.
+A treasury project kicks off and the first integration call sounds like this: the ERP exports pain.001, one bank returns MT940, the Belgian bank offers CODA or camt.053, and someone asks whether PSD2 would replace all of it. Those formats don't all do the same job, so comparing them in one list doesn't get you far.
 
-The statement side didn't move with it. Take a finance team that still imports MT940 files from one bank, CODA from a Belgian bank, maybe a CFONB 120 or Norma 43 file from a subsidiary, and camt.053 from the bank that switched first. The deadline covered payment instructions only. The reporting files your ERP and reconciliation jobs depend on were outside it. And the next piece of work, structured postal addresses, moved its date instead of disappearing.
+The useful comparison starts with the job. Who is sending the data, who is reading it and what do they need to do with it? Once that's clear, there are usually only one or two candidates left, and you can compare them on what they keep, what they lose and how hard they are to read.
 
-This article is for the tech lead or engineering manager who owns that integration. It covers the decisions you make now, what to measure and how to pilot a change, and leaves the parsing code to the repo. The samples, the Java examples and a map of how the formats relate are in the companion repo: [demystify-banking-formats on GitHub](https://github.com/wallaceespindola/demystify-banking-formats).
+This article goes through the formats that way, with their strengths and limits. The sample files and the small Java utilities behind the comparison are in [demystify-banking-formats on GitHub](https://github.com/wallaceespindola/demystify-banking-formats).
 
-## The problem leaders see
+## Start from the job
 
-Most of the confusion starts with the acronyms. ISO 20022 is the standard. pain, pacs and camt are message families inside it (customer to bank, bank to bank, bank to customer). MT and MX are two syntaxes on the Swift network. CBPR+ is a set of usage rules for cross-border payments. CODA, MT940 and the other national files are older statement formats that camt.053 is meant to replace. PSD2 is an EU directive on payment services, including account access, not a format at all.
+Five jobs cover most of what a company or a bank does with these files. The middle column is the current answer. The right column is what it replaces, although banks still deliver several of those statement files:
 
-When a team treats these as competing formats, every new bank or country becomes a small project of its own: a new parser, a new mapping into the ledger, a new set of reconciliation surprises. When the team treats them as layers of one stack, the same question gets a smaller answer: which layer changed, and which adapter does that touch?
+![Formats by job: a company asks its bank to pay with pain.001, answered by pain.002; a bank pays another bank with pacs.008, called MX on Swift, which replaces MT103; a bank reports during the day with camt.052 and camt.054, which replace MT942, MT900 and MT910; a bank sends the daily statement with camt.053, which replaces MT940, CODA, CFONB 120, Norma 43 and CBI RH; a licensed app reads an account through a PSD2 account API, JSON over HTTPS](diagrams/format-by-job.png)
 
-So the decisions below are about structure and ownership.
+ISO 20022 isn't a box in that picture because it's the standard behind three of the names. pain, pacs and camt are its message families. CBPR+ and CGI-MP aren't boxes either: they are rulebooks that narrow the same messages, CBPR+ for cross-border traffic between banks and CGI-MP for files between companies and banks.
 
-## Inventory what you really consume
+## Payment formats side by side
 
-Start with a list, not an architecture. For every bank account and every system that reads bank data, write down:
+**pain.001, the payment order**
 
-- **The format and its version:** MT940, CODA (the current Febelfin specification is [version 2.7](https://febelfin.be/media/pages/publicaties/2023/febelfin-standaarden-voor-online-bankieren/5d601609cd-1754302976/standard-coda-2.7-en.pdf)), camt.053 with its namespace version, pain.001 for outgoing payments, any API feed.
-- **The channel:** file transfer, host-to-host, Swift, a PSD2 account information API.
-- **The consumer:** which job or system parses it, and who maintains that code.
-- **The owner on the business side:** the person who notices when a statement is wrong.
+- **Good for:** sending a batch of payments from an ERP to a bank. One file can hold several batches, each with its own debtor account and execution date, plus a control sum the bank can check.
+- **Watch out for:** bank dialects. CGI-MP aims at one file for all your banks, but banks still publish their own guides on top, so test with each one.
 
-Look for two things in it: formats nobody remembered were still in production, and formats parsed in more than one place. The second one is expensive, because each copy of a parser drifts on its own.
+**pacs.008, the interbank transfer**
 
-## One canonical model behind adapters
+- **Good for:** carrying the full payment between banks. Names, structured addresses and remittance details have their own fields, and the UETR tracks the payment along the chain.
+- **Watch out for:** schema validation that passes while the network still says no. The CBPR+ rules are stricter than the base XSD.
 
-The structural decision is to keep one internal statement model and put one adapter per format at the edge. Reconciliation, the ledger and reporting read the canonical model only. When a bank moves you from MT940 to camt.053, you add or swap an adapter, and nothing downstream changes.
+**MT103, the predecessor**
 
-The repo shows the idea on one small statement (a 250.00 EUR credit from DUPONT SA with a Belgian structured reference). It parses the same statement from CODA, MT940 and camt.053 into one Java record and checks that the three results are equal. The samples are trimmed teaching files, not full bank output, but the line that closes the statement comparison in `make run` is the property you want in production:
+- **Good for:** reading archives and feeding older internal systems that still expect it. It's compact and people who know the tags can read it by eye.
+- **Watch out for:** lines of 35 characters and free-text addresses. Swift [ended the MT and ISO 20022 coexistence for cross-border payment instructions on 22 November 2025](https://www.swift.com/insights/news/iso-20022-bytes-payments-journey-continues), so I wouldn't build anything new on it for that traffic.
+
+The difference shows when you convert. The repo has a small translator from pacs.008 to MT103 that reports what didn't fit. Two lines of its output:
 
 ```text
-Same statement in all three formats: true
+  - :59: name truncated, lost "ldings LLC"
+  - :59: street truncated, lost "0"
 ```
 
-That equality check is also your migration safety net. If two adapters produce the same canonical statement for the same day, you can switch formats with evidence in hand.
+That lost zero turns building 1200 into building 120. The translator reports the loss, but whoever receives the MT103 just sees an ordinary address.
 
-There is a limit. A canonical model only holds what you decide to put in it. MT940 hides much of its detail in the free-text `:86:` field, which every bank structures differently, so the MT940 adapter will always carry more bank-specific rules than the camt.053 one. Budget for that.
+## Statement formats side by side
 
-![Decision roadmap for a tech lead: inventory the formats, put one canonical model behind adapters, own structured address data, watch PSD3 and PSR; a pilot with two formats in parallel feeds the measures, which are reviewed each quarter](diagrams/decision-roadmap.png)
+This is where most companies have a real choice, because many banks can deliver the same statement in more than one format. Here is the reference of one 250.00 EUR credit as CODA (start of the line only), MT940 and camt.053 write it:
 
-## Own address data quality
+```text
+21000100000000000000000000000000000000000250000241126001500001101123456789002
+:86:DUPONT SA +++123/4567/89002+++
+<Ref>123456789002</Ref>
+```
 
-Under CBPR+, Swift planned to reject fully unstructured postal addresses in payment messages from 14 November 2026. The rule asks at minimum for town and country in their own fields, with a hybrid option that allows two free address lines of 70 characters ([Swift on the removal of unstructured addresses](https://www.swift.com/standards/iso-20022/removal-unstructured-address)). In August 2026 Swift [accepted a community request to extend the migration](https://www.swift.com/news-events/news/swift-accepts-community-request-extend-structured-address-migration-iso-20022-payment-messages): the SR 2026 release moves to 12 June 2027, and the address timing is under consultation, with an update expected by December 2026.
+**CODA, the Belgian statement**
 
-I'd treat that as extra time to fix the data. The problem sits in your master data: supplier records with the whole address in one field, missing towns, country codes typed by hand. No bank or vendor can fix that for you, and a translator can't create a building number that was never captured. The repo's MT103 example shows the opposite direction too: when a structured ISO 20022 address is squeezed into MT lines of 35 characters, the name and street are cut and the structure is gone.
+- **Good for:** Belgian accounting packages and ERPs that already import it. Every line has 128 characters, every position is defined in the [Febelfin specification](https://febelfin.be/media/pages/publicaties/2023/febelfin-standaarden-voor-online-bankieren/5d601609cd-1754302976/standard-coda-2.7-en.pdf) and the structured reference has a fixed place.
+- **Watch out for:** it's a national format. A group with accounts in France, Spain or Italy meets CFONB 120, Norma 43 or CBI RH there, each with its own layout.
 
-So give the address data a named owner, usually in the team that owns supplier and customer master data, and give engineering the job of measuring it. Statements are a separate track here: per the [Swift FAQ](https://www.swift.com/standards/iso-20022/iso-20022-faqs/iso-20022-removal-unstructured-address), camt.052, camt.053 and camt.054 are excluded from the structured address rule.
+**MT940, the Swift statement**
+
+- **Good for:** reach. ERPs and treasury tools have imported it for years, and balances and amounts are easy to extract.
+- **Watch out for:** the `:86:` field. It's free text and each bank fills it in its own way, so the counterparty and the reference need rules per bank.
+
+**camt.053, the ISO 20022 statement**
+
+- **Good for:** automatic reconciliation. Counterparty, structured reference and end-to-end reference have named elements, so when the bank fills them in, the matching code doesn't have to guess.
+- **Watch out for:** size and versions. The files are much longer than the other two, and banks don't all send the same version of the message.
 
 ![Whiteboard with orange and blue sticky notes arranged in columns](images/whiteboard-notes.jpg)
 
 *Photo by [Paymo](https://unsplash.com/@paymo) on [Unsplash](https://unsplash.com/photos/JXyY3jRV9oI)*
 
-## Keep a dated watch on PSD3 and PSR
+## Where PSD2 fits
 
-PSD2 ([Directive (EU) 2015/2366](https://eur-lex.europa.eu/eli/dir/2015/2366/oj)) is what opened account information APIs. Its successors, PSD3 and the Payment Services Regulation, reached a provisional political agreement on 27 November 2025, and when I checked, they were agreed but not yet in force ([Norton Rose Fulbright's summary](https://www.nortonrosefulbright.com/en/knowledge/publications/cedd39c6/psd3-and-psr-from-provisional-agreement-to-2026-readiness)).
+PSD2 is [Directive (EU) 2015/2366](https://eur-lex.europa.eu/eli/dir/2015/2366/oj), so it's law, not a file. It made banks give licensed third parties access to payment accounts, and API standards such as Berlin Group NextGenPSD2 and STET define the calls.
 
-I don't think a lead needs a PSD3 project today. I do think someone should own a short watch list with a date on every line: what was checked, where, and what changed. Regulation and network rules change on their own calendars, and the address deferral is a good example of a date that moved after teams had planned around it.
+- **Good for:** apps that read balances and transactions on demand, or start a payment, with the customer's consent.
+- **Watch out for:** treating it as a replacement for the statement file. Access depends on a license and on consent, and bookkeeping usually wants a complete, closed statement per day.
 
-## What to measure
+## Which one I'd pick
 
-Four numbers, reviewed once a quarter, tell you whether the structure is working:
+1. **Paying suppliers from an ERP:** pain.001, following CGI-MP where the bank supports it. Import the pain.002 too, or rejected payments stay invisible until someone calls.
+2. **New statement import:** camt.053, when the bank offers it.
+3. **Existing CODA or MT940 import that works:** keep it, and ask for camt.053 in parallel before you change anything.
+4. **Cash position during the day:** camt.052 for the account report, camt.054 for single debits and credits.
+5. **Letting your app read customers' accounts at their banks:** a PSD2 API, with the licensing question answered first.
 
-- **Formats in production:** the count from your inventory. It should go down or stay flat, never grow by surprise.
-- **Adapter coverage:** the share of incoming statements that reach reconciliation through the canonical model rather than a one-off parser.
-- **Address completeness:** the share of payee records with town and country in their own fields. Track it per legal entity, so you know where to start.
-- **Reconciliation breaks per format:** unmatched entries grouped by the format they arrived in. A format that breaks more often is telling you where the adapter or the bank's dialect needs work.
+These are my defaults, not rules. Your bank's actual offer and what your ERP can import will overrule some of them.
 
-I don't have benchmark values for any of these, and I won't invent targets. Your first quarter of measurements is the baseline.
+## Small utilities to compare them yourself
 
-## How to pilot it next quarter
+The repo lets you try this on sample files you can open and edit:
 
-1. **Pick one account that can arrive in two formats.** Ask the bank whether it can send camt.053 next to the MT940 or CODA file you already receive.
-2. **Build the two adapters into one canonical model.** Keep the existing import running, and let the new path write to a side table.
-3. **Compare the canonical output every day.** Any difference is either an adapter bug or a real difference between the formats, and you want to find both before the switch.
-4. **Review at the end of the quarter.** If the outputs matched and the breaks went down, switch that account and pick the next one. If not, you've learned exactly which field disagrees.
+- **Sample files:** the same story as pain.001, pacs.008, CODA, MT940 and camt.053, trimmed for teaching.
+- **Three statement parsers:** `CodaParser`, `Mt940Parser` and `Camt053Parser`, plain Java 25 without libraries, all returning the same `Statement` record.
+- **A loss reporter:** `Pacs008ToMt103` builds the MT103 and lists what was cut or flattened.
+- **A glossary:** every acronym in the repo, with how it's used there.
+
+Run `make run` and the statement part ends with this line:
+
+```text
+Same statement in all three formats: true
+```
+
+The three files look very different, but the parsers return equal `Statement` records. The parsers are teaching code, so treat them as a way to understand the formats and not as a library for production.
 
 ## Wrapping up
 
-The MT coexistence deadline closed one chapter for payment instructions. The reporting files, the address data and the next regulation are still open, and they belong to whoever owns the integration. Inventory what you consume, keep one canonical model behind adapters, give address data an owner and keep a dated watch list. None of it needs a big program. Most of it is deciding who owns what.
+Compare formats that do the same job: pacs.008 with MT103, camt.053 with CODA and MT940. ISO 20022 messages keep more data and cost more to parse. The older formats are compact and well supported where they're used, and they pay for it in free text or fixed space. PSD2 APIs sit next to them as a way to access accounts.
 
-The samples, the Java examples and the format map are here: [github.com/wallaceespindola/demystify-banking-formats](https://github.com/wallaceespindola/demystify-banking-formats).
-
-Which statement formats is your team still importing today, and who owns the address data behind your payments? Let me know your thoughts in the comments.
+Which formats does your team exchange with its banks today, and which one gives you the most trouble? Let me know your thoughts in the comments.
 
 ---
 
-**Examples repository:** every example in this article (the CODA, MT940 and camt.053 statement samples, the pain.001 and pacs.008 payment samples, the Java parsers and the MT103 translation example) is in <https://github.com/wallaceespindola/demystify-banking-formats>.
+**Examples repository:** every example in this article (the payment and statement samples, the three Java parsers, the MT103 loss report and the diagram) is in <https://github.com/wallaceespindola/demystify-banking-formats>.
 
 Need more tech insights?
 Check out my GitHub, LinkedIn, and Speaker Deck.
@@ -110,4 +134,4 @@ LinkedIn: <https://www.linkedin.com/in/wallaceespindola/>
 Speaker Deck: <https://speakerdeck.com/wallacese>
 Email: <wallace.espindola@gmail.com>
 
-**#iso20022 #payments #engineeringleadership #fintech #techleadership**
+**#iso20022 #payments #banking #fintech #softwarearchitecture**
