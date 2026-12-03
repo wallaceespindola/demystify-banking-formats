@@ -29,7 +29,7 @@ Engineers who join a payments, treasury or ERP integration team meet a dense set
 
 The result is a recurring architectural mistake. Teams compare MT940 with camt.053, or "MT with ISO 20022", or "the XML" with PSD2, as if they were rival options on one axis. The acronyms answer different questions: which rulebook defines the data, who is talking to whom, what the bytes look like on a given network, which subset of fields a given path accepts, what an older ERP still imports, and who may access an account at all.
 
-This article looks at how those layers came about, why the convergence on ISO 20022 produced a stack and not a single format, where the stack loses data when it has to translate, and what the next dated changes are. It analyzes a pattern and leaves migration steps to the bank's implementation guides. The examples come from an open repository that follows one payment and one bank statement through every layer, with trimmed teaching samples and a small Java 25 module that parses and translates them. There is no adoption data in that repository, and this article does not offer any percentages or cost figures.
+This article looks at how those layers came about, why the convergence on ISO 20022 produced a stack and not a single format, where the stack loses data when it has to translate, and what the next dated changes are. It analyzes a pattern and leaves migration steps to banks' implementation guides. The examples come from an open repository that follows one payment and one bank statement through every layer, with trimmed teaching samples and a small Java 25 module that parses and translates them. There is no adoption data in that repository, and this article does not offer any percentages or cost figures.
 
 ## Three generations of bank messages
 
@@ -108,6 +108,10 @@ Same statement in all three formats: true
 ```
 
 The parsers differ completely in technique (positions, tags, XML elements), but downstream code sees one model. That is the anti-corruption layer applied to bank formats: format knowledge stays at the edge, and a change of bank or format becomes a new adapter while reconciliation logic stays as it is.
+
+![Stone facade with a Corinthian column under the carved words The Bank of](images/bank-columns.jpg)
+
+*Photo by [Leo_Visions](https://unsplash.com/@leo_visions_) on [Unsplash](https://unsplash.com/photos/714uXLBwczM)*
 
 ## Translation loss is the main migration risk
 
@@ -207,6 +211,7 @@ For architects, the pattern translates into a few concrete choices: one canonica
 - Bank of England, [CHAPS transitions to ISO 20022, June 2023](https://www.bankofengland.co.uk/news/2023/june/chaps-transitions-to-latest-global-financial-messaging-standard)
 - EUR-Lex, [Directive (EU) 2015/2366 (PSD2)](https://eur-lex.europa.eu/eli/dir/2015/2366/oj)
 - EUR-Lex, [Regulation (EU) 2024/886 (Instant Payments Regulation)](https://eur-lex.europa.eu/eli/reg/2024/886/oj)
+
 **Examples repository:** every example in this article (the pacs.008 and MT940 samples, the pacs.008 to MT103 translator and its loss report, the canonical statement model and the diagrams) is in <https://github.com/wallaceespindola/demystify-banking-formats>.
 
 ## About the author

@@ -61,9 +61,13 @@ Under CBPR+, [unstructured postal addresses were due to be rejected from 14 Nove
 
 I read the delay as good news for anyone who hasn't started, and as a trap for anyone who thinks the work went away with the date. Unstructured addresses in a customer master still have to be split into street, building number, town and country by someone.
 
-Regulation keeps adding its own layer on top. [Verification of Payee became mandatory for euro credit transfers in the eurozone on 9 October 2025](https://eur-lex.europa.eu/eli/reg/2024/886/oj), under the Instant Payments Regulation. PSD3 and the Payment Services Regulation reached a [provisional political agreement on 27 November 2025](https://www.nortonrosefulbright.com/en/knowledge/publications/cedd39c6/psd3-and-psr-from-provisional-agreement-to-2026-readiness). They are agreed, not yet in force. Verification of Payee already changes what a bank has to check before a payment leaves; PSD3 and the PSR will add their own checks and disclosures once in force.
+Regulation keeps adding its own layer on top. [Verification of Payee became mandatory for euro credit transfers in the eurozone on 9 October 2025](https://eur-lex.europa.eu/eli/reg/2024/886/oj), under the Instant Payments Regulation. PSD3 and the Payment Services Regulation reached a [provisional political agreement on 27 November 2025](https://www.nortonrosefulbright.com/en/knowledge/publications/cedd39c6/psd3-and-psr-from-provisional-agreement-to-2026-readiness). They are agreed, not yet in force. Verification of Payee already changes what a bank has to check before a payment leaves.
 
 I don't have adoption numbers for any of this, and I won't invent any. What I can say is that the dates above are the ones the operators and regulators published, and that they all point the same way: richer, structured data, checked earlier.
+
+![Rows of wooden card catalog drawers with small labeled metal handles](images/card-catalog.jpg)
+
+*Photo by [Ilya Semenov](https://unsplash.com/@si1og) on [Unsplash](https://unsplash.com/photos/fCnYbTnJASs)*
 
 ## What I think developers should stop doing
 

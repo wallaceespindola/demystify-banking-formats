@@ -131,6 +131,10 @@ Same statement in all three formats: true
 
 That `true` is the check the migration repeats at scale: the same 250.00 EUR from DUPONT SA, read from three formats, ends up as one value. The sample files are trimmed teaching samples with one entry each, so treat this as the shape of the check, not proof that your bank's files behave.
 
+![Open server racks with patch panels, orange cables and status lights in a server room](images/server-room.jpg)
+
+*Photo by [Kevin Ache](https://unsplash.com/@kevinache) on [Unsplash](https://unsplash.com/photos/2JJ3wBHu4_0)*
+
 ## The first gate: one expected statement, three formats
 
 Before any parallel run, the adapters need a test that pins them to the same expected value. The repo's test does exactly that. Trimmed to the shared fixture and the three format tests:

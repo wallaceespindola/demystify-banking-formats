@@ -119,6 +119,10 @@ CODA is the Febelfin standard for Belgian bank statements ([current version 2.7]
 
 Two details catch everyone. Amounts have three implied decimals, so `000000000250000` is 250.000. And dates are `DDMMYY`, so `231126` is 23 November 2026. The 12 digits `123456789002` are the Belgian structured reference without its `+++` dressing, which is what an accounting package uses to match the payment to an invoice.
 
+![Laptop in a dark room with source code on its screen](images/code-on-laptop.jpg)
+
+*Photo by [Arnold Francisca](https://unsplash.com/@clark_fransa) on [Unsplash](https://unsplash.com/photos/f77Bh3inUpE)*
+
 ## File 4: the Swift-style statement (MT940)
 
 Open `statement.mt940`. It's short, so here's all of it:

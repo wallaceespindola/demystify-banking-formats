@@ -83,6 +83,10 @@ That line costs almost nothing to produce, and the JUnit tests behind `make exam
 
 So every time you add a format or a bank, you add a sample file for a statement you already know, and you add it to the test. If the new adapter can't produce the same `Statement`, you find out on your laptop, not in the month-end reconciliation.
 
+![Cup of black coffee on a wooden desk next to a laptop, a notebook and a magnifying glass](images/coffee-laptop.jpg)
+
+*Photo by [ian dooley](https://unsplash.com/@sadswim) on [Unsplash](https://unsplash.com/photos/DJ7bWa-Gwks)*
+
 ## Why this matters more now
 
 For years MT940 felt like the safe default, because every bank could produce it. Swift [ended the MT/MX coexistence period for cross-border payment instructions on 22 November 2025](https://www.swift.com/insights/news/iso-20022-bytes-payments-journey-continues), and ISO 20022 is now the language of the payment side. That cut-off is about payment instructions between banks. What your ERP imports is a separate question, and plenty of companies will keep reading CODA or MT940 next to camt.053 for a while.
@@ -117,7 +121,7 @@ Then clone [the repo](https://github.com/wallaceespindola/demystify-banking-form
 
 ## Wrapping up
 
-Banks will keep sending whatever format they send, and for a while it will be more than one. Your code doesn't have to care. Keep one statement model, push every format quirk into its own adapter, and keep the test that says the adapters agree. When those tests pass, the format is just a detail of how the file got to you.
+Banks will keep sending whatever format they send, and for a while it will be more than one. Your code doesn't have to care. Keep one statement model, push every format quirk into its own adapter, and keep the test that says the adapters agree. When that test passes, the format is just a detail of how the file got to you.
 
 My question for you: how many statement formats does your code read today, and does anything check that they agree? Hit reply or drop a comment. I read every one.
 

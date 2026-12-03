@@ -137,7 +137,7 @@ sorted alphabetically. When you introduce a new one, add a row here.
 | RC | Reversal of credit (MT940 `:61:` mark) | Treated as a debit by `Mt940Parser` |
 | RCDT | ISO 20022 bank transaction family: received credit transfers | Bank transaction code in the camt.053 sample |
 | RCUR | Recurring direct debit (sequence type) | Code or record type that appears in the samples |
-| RD | Reversal of debit (MT940 `:61:` mark) | Treated as a credit by `Mt940Parser`; `RC` is a reversal of credit |
+| RD | Reversal of debit (MT940 `:61:` mark) | Treated as a credit by `Mt940Parser` |
 | REST | Representational state transfer | Style of the PSD2 APIs |
 | RH | Rendicontazione (CBI reporting record set) | Italian statement file, written CBI RH |
 | RTS | Regulatory Technical Standards | The PSD2 SCA rules (Regulation (EU) 2018/389) |

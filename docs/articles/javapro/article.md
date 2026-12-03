@@ -231,9 +231,13 @@ public final class Mt940Parser {
 }
 ```
 
-Where CODA asks "which column?", MT940 asks "which tag?". `TAG` splits each line into tag and value. Untagged lines after `:86:` are appended to it (it runs to six lines), and a `:86:` before the first `:61:` describes the whole statement, so it is ignored. `:60F:` and `:62F:` share one regex (mark, `yyMMdd` date, currency, decimal-comma amount), applied by the trimmed `balance` method. In the `:61:` line `CR250,00`, the mark is `C` and `R` is the optional funds code, hence `(R?[CD])([A-Z])?`, which also accepts the reversal marks `RC` and `RD`. The booking date is the optional entry date (`MMdd`, year from the value date) or else the value date. `signed` (trimmed) treats `D` and `RC` (reversal of a credit) as debits.
+`TAG` splits each line into tag and value. Untagged lines after `:86:` are appended to it (it runs to six lines), and a `:86:` before the first `:61:` describes the whole statement, so it is ignored. `:60F:` and `:62F:` share one regex (mark, `yyMMdd` date, currency, decimal-comma amount), applied by the trimmed `balance` method. In the `:61:` line `CR250,00`, the mark is `C` and `R` is the optional funds code, hence `(R?[CD])([A-Z])?`, which also accepts the reversal marks `RC` and `RD`. The booking date is the optional entry date (`MMdd`, year from the value date) or else the value date. `signed` (trimmed) treats `D` and `RC` (reversal of a credit) as debits.
 
 Then comes `:86:`, which is free text: `DUPONT SA +++123/4567/89002+++` is just how this fictional bank writes it. German banks structure it with `?20` to `?63` subfields, and others split the name over lines or omit the reference. The Javadoc calls these rules one bank's dialect. In a real system `entry` sits behind a per-bank strategy. camt.053 gives the same data named elements.
+
+![Blue network cables plugged into a switch](images/network-cables.jpg)
+
+*Photo by [Scott Rodgerson](https://unsplash.com/@scottrodgerson) on [Unsplash](https://unsplash.com/photos/PSpf_XgOM5w)*
 
 ## camt.053: XML, namespaces and XXE
 
@@ -298,7 +302,7 @@ public final class Camt053Parser {
 
 The sample's namespace, `urn:iso:std:iso:20022:tech:xsd:camt.053.001.08`, carries the message version, and banks send different versions. Binding to one namespace (or to JAXB classes from one XSD) means a parser per version. The `"*"` in `getElementsByTagNameNS("*", localName)` matches on local name only, so other versions go through the same code as long as the elements it reads keep their names.
 
-`disallow-doctype-decl` makes the parser reject any document with a `DOCTYPE`. That closes XML external entity (XXE) attacks and entity-expansion bombs in one line, at no cost, because ISO 20022 messages don't use a DTD. Statement files cross your trust boundary, so follow the [OWASP XXE Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html) in every parser that reads them.
+`disallow-doctype-decl` makes the parser reject any document with a `DOCTYPE`. That closes XML external entity (XXE) attacks and entity-expansion bombs in one line, because ISO 20022 messages don't use a DTD. Statement files cross your trust boundary, so follow the [OWASP XXE Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html) in every parser that reads them.
 
 `first` searches all descendants, which suits unique paths like `BookgDt/Dt`. `children` looks only at direct children, so `Ntry` and `Bal` are never counted twice and `signed` never picks up an `Amt` from `NtryDtls`. The counterparty is `Cdtr` for a debit and `Dbtr` for a credit. `balance` (trimmed) picks a `Bal` by code (`OPBD`, `CLBD`).
 
@@ -450,7 +454,7 @@ Lost in translation:
   - EndToEndId INV-2026-0042 has no MT103 field (kept only if the bank maps it to :70:)
 ```
 
-Look at the creditor street: building number `1200` became `North Industrial Park Boulevard 120`. Nothing failed, the line is valid MT, and the address is wrong. The name lost `ldings LLC`, and the `EndToEndId` is gone unless a bank copies it into `:70:`. That's why losses come back as data: a production translator should log or reject on them. `Pacs008ToMt103Test` pins the 35-character limit, the truncated name and the missing `EndToEndId`. The cut also falls mid-word (`Q` / `4 2026`), as MT does. I'd wrap on spaces so the receiver gets readable lines.
+Look at the creditor street: building number `1200` became `North Industrial Park Boulevard 120`. Nothing failed, the line is valid MT, and the address is wrong. The name lost `ldings LLC`, and the `EndToEndId` is gone unless a bank copies it into `:70:`. That's why losses come back as data: a production translator should log or reject on them. `Pacs008ToMt103Test` pins the 35-character limit, the truncated name and the missing `EndToEndId`.
 
 ## Where this design stops
 

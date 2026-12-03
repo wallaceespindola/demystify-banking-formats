@@ -59,6 +59,10 @@ I'd treat that as extra time to fix the data. The problem sits in your master da
 
 So give the address data a named owner, usually in the team that owns supplier and customer master data, and give engineering the job of measuring it. Statements are a separate track here: per the [Swift FAQ](https://www.swift.com/standards/iso-20022/iso-20022-faqs/iso-20022-removal-unstructured-address), camt.052, camt.053 and camt.054 are excluded from the structured address rule.
 
+![Whiteboard with orange and blue sticky notes arranged in columns](images/whiteboard-notes.jpg)
+
+*Photo by [Paymo](https://unsplash.com/@paymo) on [Unsplash](https://unsplash.com/photos/JXyY3jRV9oI)*
+
 ## Keep a dated watch on PSD3 and PSR
 
 PSD2 ([Directive (EU) 2015/2366](https://eur-lex.europa.eu/eli/dir/2015/2366/oj)) is what opened account information APIs. Its successors, PSD3 and the Payment Services Regulation, reached a provisional political agreement on 27 November 2025, and when I checked, they were agreed but not yet in force ([Norton Rose Fulbright's summary](https://www.nortonrosefulbright.com/en/knowledge/publications/cedd39c6/psd3-and-psr-from-provisional-agreement-to-2026-readiness)).
