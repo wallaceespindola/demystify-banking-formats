@@ -47,7 +47,7 @@ MT came first. It is a compact text format built for a network where every byte 
 
 Statements went their own way in each country. Belgium had CODA, France CFONB 120, Spain Norma 43, Italy CBI RH, and German banks used MT940 with their own conventions for the free-text `:86:` field. None of these is wrong. Each was a reasonable local answer, written before anyone expected a corporate in Brussels to reconcile accounts in five countries with one ERP. CODA is still maintained: [Febelfin publishes version 2.7](https://febelfin.be/media/pages/publicaties/2023/febelfin-standaarden-voor-online-bankieren/5d601609cd-1754302976/standard-coda-2.7-en.pdf), and version 2.6 is dated February 2018. A format that still gets new versions is not a dead format, whatever the migration slides say.
 
-ISO 20022 arrived as the attempt to describe all of this with one data model. The important word is model. It doesn't just define an XML file, it defines the business concepts (a debtor, a creditor, a postal address with a street, a building number, a town and a country) and then lets messages and syntaxes be built on top. That is why it can sit under pain, pacs, camt and, indirectly, under PSD2 APIs at the same time.
+ISO 20022 arrived as the attempt to describe all of this with one data model. It defines the business concepts first (a debtor, a creditor, a postal address with a street, a building number, a town and a country), and messages and syntaxes are built on top of that model. That is why it can sit under pain, pacs, camt and, indirectly, under PSD2 APIs at the same time.
 
 Then the big switch happened in slow motion. In Europe and the UK, T2 (the Eurosystem's payment system) [replaced TARGET2 on ISO 20022 in March 2023](https://www.ecb.europa.eu/press/pr/date/2023/html/ecb.pr230321~f5c7bddf6d.en.html) and [CHAPS followed on 19 June 2023](https://www.bankofengland.co.uk/news/2023/june/chaps-transitions-to-latest-global-financial-messaging-standard). In the US, [Fedwire Funds moved to ISO 20022 in a single-day cutover on 14 July 2025](https://frbservices.org/news/press-releases/071525-iso20022-migration-announcement). On Swift, [MT/MX coexistence for cross-border payment instructions ended on 22 November 2025](https://www.swift.com/insights/news/iso-20022-bytes-payments-journey-continues).
 
@@ -59,7 +59,7 @@ The end of coexistence on that timeline is about payment instructions on Swift, 
 
 The phase we're in is less about syntax and more about data quality. The clearest example is the postal address.
 
-Under CBPR+, [unstructured postal addresses were due to be rejected from 14 November 2026](https://www.swift.com/standards/iso-20022/removal-unstructured-address). At minimum, town and country need their own fields, and a hybrid form allows up to 2 address lines of 70 characters next to them. Then, in August 2026, [Swift accepted a community request to extend the structured address migration](https://www.swift.com/news-events/news/swift-accepts-community-request-extend-structured-address-migration-iso-20022-payment-messages): the deferred SR 2026 release moves to 12 June 2027, and the address timing is under consultation, with an update expected by December 2026 ([Finextra covered it too](https://www.finextra.com/newsarticle/48318/swift-accepts-request-to-extend-structured-address-migration-for-iso-20022-messages)). Statement and notification messages (camt.052, camt.053 and camt.054) are [excluded from that rule, according to Swift's FAQ](https://www.swift.com/standards/iso-20022/iso-20022-faqs/iso-20022-removal-unstructured-address).
+Under CBPR+, [unstructured postal addresses were due to be rejected from 14 November 2026](https://www.swift.com/standards/iso-20022/removal-unstructured-address). At minimum, town and country need their own fields, and a hybrid form allows up to 2 address lines of 70 characters next to them. Then, in August 2026, [Swift accepted a community request to extend the structured address migration](https://www.swift.com/news-events/news/swift-accepts-community-request-extend-structured-address-migration-iso-20022-payment-messages): the deferred SR 2026 release moves to 12 June 2027, and the address timing was still under consultation when I checked in early December 2026 ([Finextra covered it too](https://www.finextra.com/newsarticle/48318/swift-accepts-request-to-extend-structured-address-migration-for-iso-20022-messages)). Statement and notification messages (camt.052, camt.053 and camt.054) are [excluded from that rule, according to Swift's FAQ](https://www.swift.com/standards/iso-20022/iso-20022-faqs/iso-20022-removal-unstructured-address).
 
 I read the delay as good news for anyone who hasn't started, and as a trap for anyone who thinks the work went away with the date. Unstructured addresses in a customer master still have to be split into street, building number, town and country by someone.
 
@@ -77,7 +77,7 @@ None of these habits is stupid, and each made sense at some point. I just think 
 
 ### Stop treating "MT vs MX" as the question
 
-"MT vs MX" sounds like a technology choice, but for new cross-border payment instructions on Swift the choice is already made: coexistence has ended. The question I'd ask instead: how much of the ISO 20022 data model does your system keep?
+"MT vs MX" sounds like a technology choice, but for new cross-border payment instructions on Swift the choice is already made: coexistence has ended. I'd ask instead how much of the ISO 20022 data model your system keeps.
 
 A system can speak perfect MX on the wire and still be MT on the inside, if the first thing it does is flatten the message into an internal record with a few 35-character name and address lines. That system has migrated its syntax and none of its data. When I look at a payments design, I care less about which syntax the adapter emits and more about whether the internal model can hold a building number, a town and an end-to-end identifier as separate fields.
 
@@ -130,7 +130,7 @@ PSD2 opened account access through APIs. It didn't replace statements, and it di
 
 ## Where this view doesn't fit
 
-I should say where the layered picture is a simplification. The layers aren't perfectly clean. MT940 is both a Swift MT message and, in practice, a family of national dialects, which is why the diagram lists MT940 dialects with the national files while MT itself sits in the syntax layer. PSD2 APIs aren't ISO 20022 messages, even when they borrow its data names. And CBPR+ is only one usage rulebook among several, and the SEPA rulebooks and each bank's guide add their own.
+I should say where the layered picture is a simplification. The layers aren't perfectly clean. MT940 is both a Swift MT message and, in practice, a family of national dialects, which is why the diagram lists MT940 dialects with the national files while MT itself sits in the syntax layer. PSD2 APIs aren't ISO 20022 messages, even when they borrow its data names. CBPR+ is also only one usage rulebook among several: the SEPA rulebooks and each bank's guide add their own.
 
 The opinions above also have limits. If you maintain a system that only ever receives MT940 from one bank and will be retired next year, writing a canonical model and three adapters is probably not worth it. One straightforward parser is fine. And if your bank still only offers a legacy statement file, you take what it offers. The point is to keep that choice at the edge of the system, not to refuse the file.
 
@@ -140,7 +140,7 @@ Finally, the dates. Several of them are still moving. The structured address tim
 
 Here is what I think, in short:
 
-- The acronyms are layers of one stack, not competitors. ISO 20022 is the standard, pain, pacs and camt are message families, MT and MX are syntaxes on Swift, CBPR+ and CGI-MP are usage rules, CODA and its cousins are national files, and PSD2 is an EU directive.
+- The acronyms are layers of one stack. ISO 20022 is the standard, pain, pacs and camt are message families, MT and MX are syntaxes on Swift, CBPR+ and CGI-MP are usage rules, CODA and its cousins are national files, and PSD2 is an EU directive.
 - History explains the mess. Each format solved the problem of its time, and a long migration means old and new run side by side for years.
 - "MT vs MX" is the wrong question. The right one is how much of the ISO 20022 data model your system keeps internally.
 - Translating ISO 20022 back to MT loses data without warning, and a truncated building number is worse than a truncated name because it still looks valid.

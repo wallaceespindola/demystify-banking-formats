@@ -70,7 +70,7 @@ The repo's `Mt940Parser` deals with it in four lines, and the class Javadoc admi
 
 It works on this sample because the reference follows the Belgian pattern and the name is "whatever is left". Now picture a bank that puts a booking text such as `SEPA CREDIT` in front of the name. The code still runs, nothing throws, and the counterparty becomes `SEPA CREDIT DUPONT SA`. Reconciliation then matches against that string, or fails to, and the cause is three files away from the symptom.
 
-CODA gives the counterparty a range of positions. MT940 gives it a sentence and lets each bank decide the grammar.
+CODA gives the counterparty a range of positions. In MT940 it gets a sentence, and each bank decides the grammar.
 
 ![Open old ledger with handwritten entries in ruled columns and a white feather quill resting across the page](images/handwritten-ledger.jpg)
 
@@ -154,7 +154,7 @@ I'd be overselling CODA if I stopped there. The same repo shows its limits.
 
 - **It cuts names too:** the counterparty name in record 23 is 35 characters wide, the same width as an MT line. A longer name gets cut by the format itself, and the file won't tell you either. The width is visible in the spec, but the loss isn't visible in the data.
 - **It has free text as well:** a movement can carry an unstructured communication when position 62 isn't `1`, and record type 4 is free communication. The parser in the repo skips those records. CODA isn't immune to ambiguity, but it gives the fields that matter most a fixed home.
-- **It's national:** CODA is Belgian. A company with accounts in several countries also meets CFONB 120, Norma 43, CBI RH and MT940 dialects, each with its own document. One honest national file doesn't help you with five others, and that's the gap camt.053 is meant to close.
+- **It's national:** CODA is Belgian. A company with accounts in several countries also meets CFONB 120, Norma 43, CBI RH and MT940 dialects, each with its own document. One honest national file doesn't help you with the others, and that's the gap camt.053 is meant to close.
 - **Defined isn't the same as easy:** three implied decimals and `DDMMYY` dates are in the spec and still easy to get wrong. The parser fails fast on a non-zero third decimal because it would rather stop than round.
 
 The samples are also trimmed. Real CODA files carry more record types than the parser reads, and real MT940 files vary far more than one sample can show. So I'm not arguing to keep CODA forever, since camt.053 gives the same clarity with named fields and works across borders. My point is what to watch for while you move.

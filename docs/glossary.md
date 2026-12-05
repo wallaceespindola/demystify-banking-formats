@@ -51,6 +51,7 @@ sorted alphabetically. When you introduce a new one, add a row here.
 | EF | End of file record (CBI) | Code or record type that appears in the samples |
 | eIDAS | Electronic identification, authentication and trust services (EU regulation) | Source of the QWAC and QSealC certificates PSD2 TPPs use |
 | EPC | European Payments Council | Owner of the SEPA rulebooks |
+| EREF | End-to-end reference | The `EREF+` subfield German MT940 dialects use in `:86:` to carry the EndToEndId |
 | ERP | Enterprise resource planning | The system that sends pain.001 and imports statements |
 | ES | Spain | Country or region code (ISO 3166) in addresses, IBANs and tables |
 | ESCT | ISO 20022 bank transaction sub-family: SEPA credit transfer | Bank transaction code in the camt.053 sample (`PMNT`/`RCDT`/`ESCT`) |

@@ -7,7 +7,7 @@
 
 ---
 
-**TL;DR:** A JDK-only Java 25 module parses CODA, MT940 and camt.053 into one `Statement` record, and JUnit 5 tests prove that the three parsers return equal results for the same bank movement.
+**TL;DR:** A JDK-only Java 25 module parses CODA, MT940 and camt.053 into one `Statement` record, JUnit 5 tests prove the three parsers agree, and a pacs.008 to MT103 translator reports what it loses.
 
 ## Abstract
 
@@ -149,7 +149,7 @@ public final class CodaParser {
 
 The `switch` mixes two kinds of labels. Record types 0, 1 and 8 use a type pattern with a guard (`case String r when r.startsWith("1")`) because only the first character matters. Types 21, 22 and 23 are constant labels. A pattern `switch` must be exhaustive, and `default` covers that by skipping information (3x), free text (4) and trailer (9) records.
 
-Amounts have 15 digits and 3 implied decimals, so `000000000250000` is 250.000. `movePointLeft(3)` restores the point and `setScale(2)` sets the model's scale. Without a rounding mode it throws `ArithmeticException` when the third decimal isn't zero, so a sub-cent amount stops the import. The Belgian OGM (or VCS) reference is communication type `1` in position 62, then `101` and twelve digits. A movement spans records 21 to 23, so the parser holds a `pending` `Movement` until record 23 brings the counterparty. A 21 without a 23 is booked with no counterparty; a 23 without a 21 throws.
+Amounts have 15 digits and 3 implied decimals, so `000000000250000` is 250.000. `movePointLeft(3)` restores the point and `setScale(2)` sets the model's scale. Without a rounding mode it throws `ArithmeticException` when the third decimal isn't zero, so a sub-cent amount stops the import. The OGM (or VCS) reference is communication type `1` in position 62, then `101` and twelve digits. A movement spans records 21 to 23, so the parser holds a `pending` `Movement` until record 23 brings the counterparty. A 21 without a 23 is booked with no counterparty; a 23 without a 21 throws.
 
 ## MT940: tags, and one field nobody agrees on
 
@@ -362,7 +362,7 @@ Same statement in all three formats: true
 
 ## Going the other way: pacs.008 to MT103
 
-The last class goes the other way, from ISO 20022 back to MT: a pacs.008 credit transfer (ACME NV pays GLOBEX USD 12,500.00) rendered as an MT103. Swift's MT/MX coexistence for cross-border payment instructions [ended on 22 November 2025](https://www.swift.com/insights/news/iso-20022-bytes-payments-journey-continues), but systems that still read MT need this translation. Its Javadoc calls it a teaching example, not a CBPR+ translator. The parts that matter, with Javadoc, imports, the start of `translate` (the same XXE-safe DOM setup), `charges` and the XML helpers trimmed:
+The last class goes the other way, from ISO 20022 back to MT: a pacs.008 credit transfer (ACME NV pays Globex USD 12,500.00) rendered as an MT103. Swift's MT/MX coexistence for cross-border payment instructions [ended on 22 November 2025](https://www.swift.com/insights/news/iso-20022-bytes-payments-journey-continues), but systems that still read MT need this translation. Its Javadoc calls it a teaching example, not a CBPR+ translator. The parts that matter, with Javadoc, imports, the start of `translate` (the same XXE-safe DOM setup), `charges` and the XML helpers trimmed:
 
 ```java
 ...

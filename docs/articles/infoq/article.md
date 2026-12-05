@@ -23,7 +23,7 @@ Tags: ISO 20022, payments architecture, Swift MT, CBPR+, camt.053, PSD3, data mi
 
 ---
 
-**TL;DR:** Banking formats converged on ISO 20022 as one layered stack. Translating back to MT or fixed-width files loses data, usage rules decide whether a message is accepted, and PSD2 and PSD3 regulate account access rather than formats.
+**TL;DR:** Banking formats converged on ISO 20022 as one layered stack. Translating back to MT or fixed-width files loses data, usage rules decide whether a message is accepted, and PSD2, like the agreed but not yet in force PSD3 and PSR, regulates account access rather than formats.
 
 ## Most writing on payment formats stops at one format
 
@@ -60,13 +60,13 @@ A parser has to know where that bank puts the counterparty name and the referenc
 
 ISO 20022 is a different kind of thing from both earlier generations. It is a business model and a data dictionary from which message definitions are derived. Those definitions are grouped into business areas: `pain` for customer to bank (payment initiation), `pacs` for bank to bank (clearing and settlement) and `camt` for cash management and reporting. The XML schemas that most people think of as "ISO 20022" are one representation of that model.
 
-On the Swift network, ISO 20022 XML messages are called MX. An MX pacs.008 and a pacs.008 sent through a domestic clearing system are the same message definition. "MT versus MX" is therefore a comparison between two syntaxes on one network, while "MT versus ISO 20022" is a comparison between a syntax and a data model. The second phrasing is the more accurate one.
+On the Swift network, ISO 20022 XML messages are called MX. An MX pacs.008 and a pacs.008 sent through a domestic clearing system are the same message definition. "MT versus MX" is therefore a comparison between two syntaxes on one network, while "MT versus ISO 20022" is a comparison between a syntax and a data model. The second phrasing describes the change more accurately: the move is to a data model, not just to another syntax.
 
 ## The convergence, in dated steps
 
 The move from MT to ISO 20022 did not happen in one event. Market infrastructures migrated one by one, the Swift cross-border coexistence period ended later, and the regulatory track ran in parallel.
 
-![Timeline of dated milestones: PSD2 Directive (EU) 2015/2366 in 2015, Febelfin CODA 2.6 dated February 2018, T2 migration in March 2023, CHAPS in June 2023, Fedwire Funds cutover on 14 July 2025, Verification of Payee mandatory on 9 October 2025, end of Swift MT/MX coexistence on 22 November 2025, PSD3 and PSR provisional agreement on 27 November 2025, Swift accepting the structured address extension in August 2026, the original 14 November 2026 address cut-off now deferred, and the deferred SR 2026 release on 12 June 2027](diagrams/convergence-timeline.jpg)
+![Timeline of dated milestones: PSD2 Directive (EU) 2015/2366 in 2015, Febelfin CODA 2.6 dated February 2018, T2 migration in March 2023, CHAPS in June 2023, Fedwire Funds cutover on 14 July 2025, Verification of Payee mandatory on 9 October 2025, end of Swift MT/MX coexistence on 22 November 2025, PSD3 and PSR provisional agreement on 27 November 2025, the Council's first-reading positions on 29 October 2026, Swift accepting the structured address extension in August 2026, the original 14 November 2026 address cut-off now deferred, and the deferred SR 2026 release on 12 June 2027](diagrams/convergence-timeline.jpg)
 
 *Figure 1: Dated milestones, grouped by track. Blue: regulation and national files. Teal: market infrastructures. Brown: Swift cross-border and EU payment rules. Violet: changes that are agreed, scheduled or deferred.*
 
@@ -93,7 +93,7 @@ For an architect, the more useful view is the shape this stack takes. It is a fa
 
 ![Layer model: usage rules CBPR+, CGI-MP and HVPS+ constrain the ISO 20022 business model and data dictionary with its pain, pacs and camt message definitions; the model is represented with full fidelity as ISO 20022 XML, lends data elements to JSON payloads in account and payment APIs, and reaches MT FIN text and national fixed-width files only through lossy translation; access regulation (PSD2 today, PSD3 and PSR agreed) governs access to the APIs](diagrams/layer-model.jpg)
 
-*Figure 2: The stack as a hub with representations. Teal: the shared data model. Light green: representations that keep the full model. Grey: legacy representations with fixed field sizes. Amber: usage rules. Violet: regulation, which governs access rather than format. Red dashed arrows: translations that drop or truncate data.*
+*Figure 2: The stack as a hub with representations. Teal: the shared data model. Light green: representations that keep the full model. Grey: legacy representations with fixed field sizes. Amber: usage rules. Violet: regulation, which governs access, not format. Red dashed arrows: translations that drop or truncate data.*
 
 Three properties of this pattern carry most of the design consequences.
 
@@ -195,7 +195,7 @@ The layer model is a simplification, and it has limits worth stating.
 
 ## Conclusion
 
-Banking message standards converged on a data model rather than on a file format. ISO 20022 sits at the center, usage rules decide what each path accepts, XML and JSON carry the full data, and MT and the national fixed-width files remain as narrower representations that lose information whenever data is pushed into them. Regulation runs beside the stack and shapes it through access obligations.
+Banking message standards converged on a data model, not on a file format. ISO 20022 sits at the center, usage rules decide what each path accepts, XML and JSON carry the full data, and MT and the national fixed-width files remain as narrower representations that lose information whenever data is pushed into them. Regulation runs beside the stack and shapes it through access obligations.
 
 For architects, the pattern translates into a few concrete choices: one canonical model shaped by the ISO 20022 dictionary, adapters at the edge for each format, validation against the relevant usage rules and an explicit inventory of every lossy translation point. The structured address deferral and the pending PSD3 and PSR texts change the timing of the next steps; the choices above still apply. The companion repository at [github.com/wallaceespindola/demystify-banking-formats](https://github.com/wallaceespindola/demystify-banking-formats) has the samples and the code to explore the pattern on one payment and one statement.
 

@@ -168,7 +168,7 @@ It also matches elements by local name, so a new camt.053 version doesn't break 
 
 PSD2 is [a directive](https://eur-lex.europa.eu/eli/dir/2015/2366/oj), and it covers payment initiation as well as account data. The contract is each bank's implementation of an API standard such as Berlin Group NextGenPSD2 or STET: JSON over HTTPS, with field names borrowed from ISO 20022. Architecturally it's request and response with consent, certificates and strong customer authentication, while statements are batch files that close a day.
 
-The pain.001 payment above, as a Berlin Group style response shows it (trimmed):
+The pain.001 payment above, as a Berlin Group style response could show it (trimmed, from the repo's research notes rather than the statement samples):
 
 ```json
 "endToEndId": "INV-2026-0042",

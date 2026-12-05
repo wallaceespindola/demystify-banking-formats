@@ -7,7 +7,7 @@ Primary zone: Software Design and Architecture. Additional zones: Java, Integrat
 Tags: iso-20022, banking, java, enterprise-integration, migration, design-patterns
 -->
 
-# A canonical model for bank statement migration: CODA and MT940 to camt.053
+# Migrating bank statements to camt.053 with a canonical model
 
 ![Abstract aurora ribbon of light in pink and gold tones converging into one bright knot, with the words Side by side](banner.jpg)
 
@@ -133,7 +133,7 @@ Same statement in all three formats: true
 
 That `true` is the check the migration repeats at scale: the same 250.00 EUR from DUPONT SA, read from three formats, ends up as one value. The sample files are trimmed teaching samples with one entry each, so treat this as the shape of the check, not proof that your bank's files behave.
 
-![Open server racks with patch panels, orange cables and status lights in a server room](images/server-room.jpg)
+![Equipment racks with patch panels, an orange patch cable and lit status displays](images/server-room.jpg)
 
 *Photo by [Kevin Ache](https://unsplash.com/@kevinache) on [Unsplash](https://unsplash.com/photos/2JJ3wBHu4_0)*
 
@@ -182,7 +182,7 @@ Equality alone isn't enough for operations. When the comparison fails, someone h
 - **Bank data issue:** the two files from the bank disagree, for example an entry missing from one of them. The team that owns the bank relationship raises it with the bank. Your adapters can't fix it.
 - **Expected difference:** the formats carry different information. The classic case is the counterparty name: MT940 text may be cut or abbreviated where camt.053 has the full `<Nm>`. You write down the rule (for example, compare names after normalization, or only compare the reference) and change the comparator, not the data.
 
-For the comparator itself, record equality is a good first cut, but a diff that names the field is far more useful when the job fails before the morning close. In practice I'd compare balances first, then match entries by booking date, amount and reference, and report unmatched entries on each side. When balances agree and entries don't, it's usually a split or merged entry. When balances disagree, something is wrong, and that should page someone.
+For the comparator itself, record equality is a good first cut, but a diff that names the field is far more useful when the job fails before the morning cash position is due. In practice I'd compare balances first, then match entries by booking date, amount and reference, and report unmatched entries on each side. When balances agree and entries don't, look first for a split or merged entry. When balances disagree, something is wrong, and that should page someone.
 
 Then define the exit gate before you start, in writing, with the people who own the numbers. A reasonable shape:
 
@@ -210,7 +210,7 @@ The part I'd want an architect to check is the model owner role. Without it, `St
 
 ## Trade-offs and where it doesn't pay off
 
-The canonical model is a lowest common denominator by default. That's the main cost. All three formats carry more than `Statement` keeps: value dates, transaction codes and the counterparty account exist in CODA and MT940 too, in their own shapes. What camt.053 adds is the `EndToEndId`, ISO bank transaction codes (domain, family, sub-family) and structured remittance data. If your reconciliation would match better with those fields, a model limited to what every format can supply leaves value on the table. The way out is to version the model: run the migration against the small model, and only after the old feed is gone extend `Statement` with what camt.053 alone provides. Don't try to do both at once.
+The canonical model is a lowest common denominator by default. That's the main cost. All three formats carry more than `Statement` keeps: value dates and transaction codes exist in CODA and MT940 too, in their own shapes, and CODA carries the counterparty account in record 23. What camt.053 adds is the `EndToEndId`, ISO bank transaction codes (domain, family, sub-family) and structured remittance data. If your reconciliation would match better with those fields, a model limited to what every format can supply leaves value on the table. The way out is to version the model: run the migration against the small model, and only after the old feed is gone extend `Statement` with what camt.053 alone provides. Don't try to do both at once.
 
 The parallel run costs money and attention. Two feeds per account, a daily comparison and a person who reads its output. For a handful of accounts at one bank, a careful cutover with a few historical days replayed may be enough.
 

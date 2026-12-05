@@ -182,13 +182,13 @@ Open `statement.camt053.xml`. The namespace says `camt.053.001.08`, a bank-to-cu
       </Ntry>
 ```
 
-Compare it with the other two. The amount has a real decimal point and an explicit credit/debit indicator. The dates are ISO dates. The counterparty name has its own element instead of hiding in free text, and the structured reference is marked as one (`SCOR`, issued by `BBA`, the Belgian scheme) instead of sitting at a fixed position or inside `:86:`. The `BkTxCd` block tells you what kind of transaction it was (a received SEPA credit transfer) with codes instead of a bank-specific type.
+Compare it with the other two. The amount has a real decimal point and an explicit credit/debit indicator. The dates are ISO dates. The counterparty name has its own element instead of hiding in free text, and the structured reference is marked as one (`SCOR`, issued by `BBA`, the issuer code for the Belgian structured reference) instead of sitting at a fixed position or inside `:86:`. The `BkTxCd` block tells you what kind of transaction it was (a received SEPA credit transfer) with codes instead of a bank-specific type.
 
 That's why camt.053 replaces CODA, MT940 and the other national files: each piece of data gets a field with a name.
 
 ## Run the examples
 
-Reading files is half the job. The repo has a small Java 25 module in `examples/` (built with Maven, no dependencies beyond the JDK, JUnit 5 tests) with one parser per statement format and a single `Statement` record they all produce. To try it:
+Reading files is half the job. The repo has a small Java 25 module in `examples/` (built with Maven, no runtime dependencies beyond the JDK, JUnit 5 for the tests) with one parser per statement format and a single `Statement` record they all produce. To try it:
 
 ```bash
 git clone https://github.com/wallaceespindola/demystify-banking-formats.git

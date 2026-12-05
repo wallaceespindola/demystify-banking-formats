@@ -93,13 +93,13 @@ So every time you add a format or a bank, you add a sample file for a statement 
 
 For years MT940 felt like the safe default, because every bank could produce it. Swift [ended the MT/MX coexistence period for cross-border payment instructions on 22 November 2025](https://www.swift.com/insights/news/iso-20022-bytes-payments-journey-continues), and ISO 20022 is now the language of the payment side. That cut-off is about payment instructions between banks. What your ERP imports is a separate question, and plenty of companies will keep reading CODA or MT940 next to camt.053 for a while.
 
-That "for a while" is exactly where a canonical model pays off. You can switch one account from MT940 to camt.053, run both in parallel, and compare `Statement` objects instead of comparing ERP screens. The business code doesn't change at all during the migration. I don't have numbers on how long these parallel runs usually take, and I won't guess.
+That "for a while" is where a canonical model pays off. You can switch one account from MT940 to camt.053, run both in parallel, and compare `Statement` objects instead of comparing ERP screens. The business code doesn't change at all during the migration. I don't have numbers on how long these parallel runs usually take, and I won't guess.
 
 ## Where it doesn't pay off
 
 A canonical model means deciding what to drop, and that has a cost.
 
-The repo's `Statement` is deliberately small. Look at the camt.053 sample and you'll find things it drops: the EndToEndId of the payment, the debtor's IBAN, the bank transaction code (`PMNT`, `RCDT`, `ESCT`), the value date. Some of that is in the older files too (CODA and MT940 both carry the value date and a transaction code, and CODA has the counterparty account), but the EndToEndId and the ISO transaction codes only arrive with camt.053. If your canonical model is the lowest common denominator of your oldest format, you throw away exactly the data the new format was supposed to give you. So the model has to grow with your needs, and fields that only some formats can fill have to be optional, with that rule written down.
+The repo's `Statement` is deliberately small. Look at the camt.053 sample and you'll find things it drops: the EndToEndId of the payment, the debtor's IBAN, the bank transaction code (`PMNT`, `RCDT`, `ESCT`), the value date. Some of that is in the older files too (CODA and MT940 both carry the value date and a transaction code, CODA has the counterparty account, and German MT940 dialects put the EndToEndId in an EREF+ subfield of `:86:`), but only camt.053 gives the EndToEndId and the ISO transaction codes their own standard fields. If your canonical model is the lowest common denominator of your oldest format, you throw away exactly the data the new format was supposed to give you. So the model has to grow with your needs, and fields that only some formats can fill have to be optional, with that rule written down.
 
 A few more cases where I wouldn't bother:
 

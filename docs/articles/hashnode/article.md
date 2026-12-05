@@ -13,11 +13,11 @@ tags: [java, fintech, iso20022, parsing, testing]
 
 Wallace Espindola, Solution Architect · [GitHub](https://github.com/wallaceespindola/) · [LinkedIn](https://www.linkedin.com/in/wallaceespindola/)
 
-**TL;DR:** Building JDK-only parsers for CODA, MT940 and camt.053 hit one trap per format: paired CODA records, implied decimals, an MT940 tag that keeps going and a camt.053 amount repeated deeper in the XML. One equality test across the three formats made each mistake visible.
+**TL;DR:** Building JDK-only parsers for CODA, MT940 and camt.053 hit traps in every format: paired CODA records and implied decimals, an MT940 tag that keeps going and a misleading date, and a camt.053 amount repeated deeper in the XML. An equality test across the three formats catches most of them, and the rest need their own tests.
 
 I gave myself a small goal for the [demystify-banking-formats](https://github.com/wallaceespindola/demystify-banking-formats) repo: take one bank day for one account, written out three times (as a Belgian CODA file, as an MT940 message and as a camt.053 XML statement), and parse all three into the same Java object. One `Statement` record, three parsers, JDK only, Java 25. If the three results weren't equal, one of the parsers was wrong.
 
-That last sentence is the useful part. Each format has a spot where the obvious first reading is wrong, and my first version of each parser walked straight into it. The equality check is what made the mistakes visible.
+That last sentence is the useful part. Each format has a spot where the obvious first reading is wrong, and a parser written from that reading still compiles and often passes on the sample.
 
 This is the build log: the dead ends, what the current code does about them and which test in `examples/src/test` keeps each fix in place. It isn't a tour of the formats or of ISO 20022 (the repository's front page covers the map). The files in `docs/samples` are trimmed teaching samples, not production messages, and the parsers read only the fields the model needs.
 
@@ -44,7 +44,7 @@ CODA is fixed-width text from Febelfin: 128 characters per line, the record type
 
 The 21 carries the sign, the amount, the structured reference and the entry date. The 23 carries the counterparty's account and name. A 22 can sit between them with the BIC and purpose codes.
 
-My first version read each line as a self-contained thing and mapped one record to one result. That's the natural way to write a line-based parser, and it's wrong for CODA, because a movement is spread over records that only make sense together. You end up either with an entry that has no counterparty or with a counterparty that belongs to nothing.
+The natural first version reads each line as a self-contained thing and maps one record to one result. That's how most line-based parsers are written, and it's wrong for CODA, because a movement is spread over records that only make sense together. You end up either with an entry that has no counterparty or with a counterparty that belongs to nothing.
 
 The fix is a small state machine: hold the movement from the 21 as "pending" and finish it when its partner shows up. Here are the three movement cases and the new-balance case, trimmed from the `switch` in `CodaParser`:
 
@@ -149,7 +149,7 @@ The other guard is cheaper still. Every line must be exactly 128 characters, che
 
 MT940 swaps positions for tags. Each field starts with `:NN:` or `:NNa:` at the beginning of a line, and you'd think splitting on that pattern is the whole job. It nearly is, except for `:86:`, the free-text information to the account owner. It can run over several lines, and the continuation lines have no tag at all.
 
-My first version treated an untagged line as noise and skipped it. On the sample that worked, because the sample keeps `:86:` on one line. On a statement where the bank wraps the name and the reference onto separate lines, the reference vanished. The fix is to remember the last tag seen and append untagged lines to `:86:` when that's what came before. Here's the loop from `Mt940Parser.parse`:
+Skipping untagged lines is the tempting shortcut. It works on the sample, because the sample keeps `:86:` on one line, but on a statement where the bank wraps the name and the reference onto separate lines, the reference vanishes. The fix is to remember the last tag seen and append untagged lines to `:86:` when that's what came before. Here's the loop from `Mt940Parser.parse`:
 
 ```java
         String lastTag = null;
@@ -212,7 +212,7 @@ The `:61:` line packs a lot into one string with no separators. This is the patt
 
 Read left to right: the year and the month-day of the value date (`yyMMdd`), an optional entry date as month-day only, the debit/credit mark, an optional funds code letter, then the amount with a decimal comma. In the test line `2611251124CR250,00`, that's value date 25 November 2026, entry date 24 November, mark `C` and funds code `R`.
 
-Two details there are easy to get wrong. First, `CR` isn't "credit reversal". The mark is `C`, and the `R` is the funds code (the last letter of `EUR`). A reversal is written `RC` or `RD`, with the `R` in front, which is why the group is `R?[CD]`. Second, the value date is the first thing on the line, so it's the easy date to grab, and my first version used it as the booking date. CODA's 21 and camt.053's `BookgDt` both give the entry date. The value date only happened to match in the sample, so the equality check passed while the code was wrong. The test above moves the value date to the 25th to break that coincidence.
+Two details there are easy to get wrong. First, `CR` isn't "credit reversal". The mark is `C`, and the `R` is the funds code (the last letter of `EUR`). A reversal is written `RC` or `RD`, with the `R` in front, which is why the group is `R?[CD]`. Second, the value date is the first thing on the line, so it's the easy date to grab. CODA's 21 and camt.053's `BookgDt` both give the entry date, and in the sample the two dates match, so a parser that reads the value date as the booking date would still pass the equality check. The test above moves the value date to the 25th to break that coincidence.
 
 The `entry` method builds the booking date from the year of the value date plus the entry date when there is one:
 
@@ -260,7 +260,7 @@ After two text formats, XML felt like the easy one. Every value has a named elem
         }
 ```
 
-The trap here is the search itself. `first` uses `getElementsByTagNameNS("*", localName)`, which searches every descendant, and that's fine for elements that occur once under an entry, like `BookgDt`. My first version used it for the amount and the credit/debit indicator too. That's a problem in camt.053, because an entry can hold transaction details below it that repeat amounts for the individual transactions, and a descendant search returns whichever `Amt` comes first in document order. On the sample it works, which is exactly why it's dangerous: the sample's `TxDtls` has no amount, so no test would notice.
+The trap here is the search itself. `first` uses `getElementsByTagNameNS("*", localName)`, which searches every descendant, and that's fine for elements that occur once under an entry, like `BookgDt`. Using it for the amount and the credit/debit indicator too is the easy mistake. That's a problem in camt.053, because an entry can hold transaction details below it that repeat amounts for the individual transactions, and a descendant search returns whichever `Amt` comes first in document order. On the sample it works, which is exactly why it's dangerous: the sample's `TxDtls` has no amount, so no test would notice.
 
 So the amount and sign come only from direct children of the entry (or of the balance):
 
@@ -292,7 +292,7 @@ Each parser has its own test against the sample, and they all compare with the s
             List.of(new Statement.Entry(LocalDate.of(2026, 11, 24), new BigDecimal("250.00"), "DUPONT SA", "123456789002")));
 ```
 
-This constant is where every dead end above would have shown up. The pending-movement mistake in CODA leaves the counterparty `null`. The value-date mistake in MT940 shifts a date. A missing `setScale(2)` changes `1000.00` to `1000.000`. A reference that still has its slashes (`123/4567/89002`) doesn't match `123456789002`. One record, compared with `assertEquals`, catches all of them without a single field-by-field assertion.
+This constant catches most of the dead ends above. The pending-movement mistake in CODA leaves the counterparty `null`. A missing `setScale(2)` changes `1000.00` to `1000.000`. A reference that still has its slashes (`123/4567/89002`) doesn't match `123456789002`. The value-date and descendant-search mistakes pass on the sample, which is why the MT940 test moves the value date and why the camt.053 fix rests on the code, not on this constant.
 
 `make run` does the same comparison outside the tests, on the files in `docs/samples`. After printing the three statements, the last line of that part of the output is:
 
@@ -314,7 +314,7 @@ None of these change the approach, since they're all cases the single sample day
 
 ## Wrapping up
 
-CODA splits a movement across records, so the parser has to hold state and pair them. MT940 hides its trouble in a free-text field that wraps and in a line that starts with the wrong date. camt.053 looks self-describing, until a descendant search returns an amount from the wrong level and the creditor turns out to be you. The rule I set at the start, that the three results must be equal (scale included), is what made all of it visible.
+CODA splits a movement across records, so the parser has to hold state and pair them. MT940 hides its trouble in a free-text field that wraps and in a line that starts with the wrong date. camt.053 looks self-describing, until a descendant search returns an amount from the wrong level and the creditor turns out to be you. The rule I set at the start, that the three results must be equal (scale included), caught most of it, and the cases it can't reach are listed above.
 
 Which of these three formats has given you the strangest bug, and was it the format or one bank's version of it? I'd like to hear in the comments.
 
