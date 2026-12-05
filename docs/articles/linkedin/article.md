@@ -209,15 +209,15 @@ Which of these formats gives your architecture the most trouble today? Let me kn
 
 **Examples repository:** every example in this article (the pain.001, pacs.008, CODA, MT940 and camt.053 samples, the PSD2 response, the Java parsers, the MT103 loss report and the diagram) is in <https://github.com/wallaceespindola/demystify-banking-formats>.
 
-Need more tech insights?
-Check out my GitHub, LinkedIn, and Speaker Deck.
+Need more tech insights?\
+Check out my GitHub, LinkedIn, and Speaker Deck.\
 Happy coding!
 
 Wallace Espindola, Solution Architect
 
-GitHub: <https://github.com/wallaceespindola/>
-LinkedIn: <https://www.linkedin.com/in/wallaceespindola/>
-Speaker Deck: <https://speakerdeck.com/wallacese>
+GitHub: <https://github.com/wallaceespindola/>\
+LinkedIn: <https://www.linkedin.com/in/wallaceespindola/>\
+Speaker Deck: <https://speakerdeck.com/wallacese>\
 Email: <wallace.espindola@gmail.com>
 
 **#iso20022 #payments #banking #fintech #softwarearchitecture**

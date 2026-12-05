@@ -320,8 +320,8 @@ Which of these three formats has given you the strangest bug, and was it the for
 
 **Examples repository:** every example in this article (the CODA, MT940 and camt.053 samples, `CodaParser`, `Mt940Parser`, `Camt053Parser`, `Main`, `StatementParsersTest` and the `make run` output) is in <https://github.com/wallaceespindola/demystify-banking-formats>.
 
-Need more tech insights?
-Check out my GitHub, LinkedIn, and Speaker Deck.
+Need more tech insights?\
+Check out my GitHub, LinkedIn, and Speaker Deck.\
 Happy coding!
 
 Wallace Espindola, Solution Architect

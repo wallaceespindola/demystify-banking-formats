@@ -2,7 +2,7 @@
 
 # Three statement formats, one Java model: parsing CODA, MT940 and camt.053 in Java 25
 
-**By Wallace Espindola, Solution Architect**
+**By Wallace Espindola, Solution Architect**\
 <wallace.espindola@gmail.com> | [LinkedIn](https://www.linkedin.com/in/wallaceespindola/) | [GitHub](https://github.com/wallaceespindola/)
 
 ---
@@ -493,8 +493,8 @@ Reach him on [LinkedIn](https://www.linkedin.com/in/wallaceespindola/) or check 
 
 **Examples repository:** every example in this article (the `Statement` record, the CODA, MT940 and camt.053 parsers, the pacs.008 to MT103 translator, the JUnit 5 tests, the sample files and the diagrams) is in <https://github.com/wallaceespindola/demystify-banking-formats>.
 
-Need more tech insights?
-Check out my GitHub, LinkedIn, and Speaker Deck.
+Need more tech insights?\
+Check out my GitHub, LinkedIn, and Speaker Deck.\
 Happy coding!
 
 Wallace Espindola, Solution Architect

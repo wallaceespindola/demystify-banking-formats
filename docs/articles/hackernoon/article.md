@@ -167,8 +167,8 @@ Which field in your integration carries meaning that no spec defines, and who wo
 
 **Examples repository:** every example in this article (the CODA, MT940 and pacs.008 samples, the `make run` output, `CodaParser`, `Mt940Parser`, `Pacs008ToMt103` and the diagram source) is in <https://github.com/wallaceespindola/demystify-banking-formats>.
 
-Need more tech insights?
-Check out my GitHub, LinkedIn, and Speaker Deck.
+Need more tech insights?\
+Check out my GitHub, LinkedIn, and Speaker Deck.\
 Happy coding!
 
 Wallace Espindola, Solution Architect

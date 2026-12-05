@@ -156,8 +156,8 @@ I'm curious how this looks from where you sit. Which acronym confused you most w
 
 **Examples repository:** every example in this article (the pain.001, pacs.008, CODA, MT940 and camt.053 samples, the Java 25 parsers, the pacs.008 to MT103 translator and the diagrams) is in <https://github.com/wallaceespindola/demystify-banking-formats>.
 
-Need more tech insights?
-Check out my GitHub, LinkedIn, and Speaker Deck.
+Need more tech insights?\
+Check out my GitHub, LinkedIn, and Speaker Deck.\
 Happy coding!
 
 Wallace Espindola, Solution Architect
