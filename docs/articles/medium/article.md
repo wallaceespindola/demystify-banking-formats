@@ -14,6 +14,8 @@ Meta description: ISO 20022, pacs, camt, MT, MX, CBPR+, CODA and PSD2 are layers
 
 ---
 
+**TL;DR:** ISO 20022, MT, MX, CBPR+, CODA and PSD2 answer different questions, so reading them as rival formats leads nowhere. History explains why they all still exist, and a few developer habits make the mix harder than it needs to be.
+
 A developer joins a payments or treasury team and gets a ticket that says something like "support camt.053 next to CODA, and check the MT103 fallback for CBPR+". Every word in that sentence is a format, a rulebook or a network, and none of the onboarding material explains how they relate. So they open a search engine and find vendor pages that sell a converter, usage guidelines that run for hundreds of pages, and forum threads where people argue about "MT vs MX" as if it were a choice between two frameworks.
 
 I think the confusion comes from one wrong assumption. People read the acronyms as a list of competing formats and try to pick a winner. Each one answers a different question, and once you see which question, most of the noise goes away.

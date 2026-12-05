@@ -17,6 +17,8 @@ tags: [banking, iso-20022, camt053, java]
 
 # Keep one statement model, whatever the bank sends
 
+**TL;DR:** CODA, MT940 and camt.053 can describe the same bank day. Map each into one small `Statement` record and keep a test that proves the three adapters agree, so your business code never sees a bank format.
+
 Hey folks,
 
 Some file archaeology first. If your company has a bank account in Belgium, the statement probably reaches your ERP as a CODA file: fixed-width lines of 128 characters, where the meaning of a field depends on the column it starts in. Open a second account somewhere else and you may get MT940, the Swift text format with tags like `:61:` and `:86:`. Ask the bank for something modern and they offer camt.053, the ISO 20022 XML statement that is meant to replace both.

@@ -7,6 +7,8 @@ tags: java, fintech, xml, tutorial
 
 ![Banner with flowing light ribbons converging on one point and the words Read the formats](banner.png)
 
+**TL;DR:** Open five trimmed sample files (pain.001, pacs.008, CODA, MT940 and camt.053), learn which lines identify each format, then run the Java 25 examples and watch three statement formats parse into the same record.
+
 If you join a payments, treasury or ERP team, the files arrive before the explanations do. Someone drops a folder on you with an XML file, a block of text full of colons and a file where every line is exactly 128 characters long, and asks you to "just import the statement". The acronyms come with it: pain, pacs, camt, MT, MX, CBPR+, CODA, PSD2.
 
 Most of what you'll find online is either vendor marketing or a usage guideline the size of a phone book. Neither tells you how to look at a file and say what it is.

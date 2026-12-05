@@ -11,6 +11,8 @@ Tags: iso-20022, banking, java, enterprise-integration, migration, design-patter
 
 ![Banner for an article on migrating bank statement formats behind one canonical model](banner.jpg)
 
+**TL;DR:** Migrate bank statements from CODA or MT940 to camt.053 behind one canonical model, then run old and new feeds in parallel with reconciliation gates.
+
 Most companies that read bank statements automatically do it through a format that was chosen a long time ago. In Belgium that is often CODA, a fixed-width file with 128-character records. Elsewhere it is MT940, the Swift text statement, with a `:86:` field that every bank fills in its own way. The bank now offers camt.053, the ISO 20022 XML statement, and someone has to move the reconciliation, ERP posting and cash position jobs over without breaking month-end close.
 
 Parsing the XML is the easy part. The hard part is that the old format has leaked into everything downstream. Matching rules read the `:86:` text, ERP mappings know column positions, and a cash report somewhere assumes amounts have three implied decimals. Swap the file and all of those break at once, usually in a place nobody tested.

@@ -13,6 +13,8 @@ tags: [java, fintech, iso20022, parsing, testing]
 
 Wallace Espindola, Solution Architect · [GitHub](https://github.com/wallaceespindola/) · [LinkedIn](https://www.linkedin.com/in/wallaceespindola/)
 
+**TL;DR:** Building JDK-only parsers for CODA, MT940 and camt.053 hit one trap per format: paired CODA records, implied decimals, an MT940 tag that keeps going and a camt.053 amount repeated deeper in the XML. One equality test across the three formats made each mistake visible.
+
 I gave myself a small goal for the [demystify-banking-formats](https://github.com/wallaceespindola/demystify-banking-formats) repo: take one bank day for one account, written out three times (as a Belgian CODA file, as an MT940 message and as a camt.053 XML statement), and parse all three into the same Java object. One `Statement` record, three parsers, JDK only, Java 25. If the three results weren't equal, one of the parsers was wrong.
 
 That last sentence is the useful part. Each format has a spot where the obvious first reading is wrong, and my first version of each parser walked straight into it. The equality check is what made the mistakes visible.

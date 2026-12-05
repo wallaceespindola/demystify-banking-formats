@@ -15,6 +15,8 @@ original: yes
 
 Wallace Espindola, Solution Architect · [GitHub](https://github.com/wallaceespindola/) · [LinkedIn](https://www.linkedin.com/in/wallaceespindola/)
 
+**TL;DR:** Fixed-width CODA statements look like legacy, but every column is defined in a public spec. The real risk in bank integrations is free text and silent truncation, like MT940's :86: field and a pacs.008 squeezed into an MT103.
+
 I opened `statement.coda` expecting to dislike it. It's the Belgian bank statement file in my [demystify-banking-formats](https://github.com/wallaceespindola/demystify-banking-formats) repo, a trimmed teaching sample for one day on a fictional account: 1,000.00 EUR in the morning, one credit of 250.00 from DUPONT SA, 1,250.00 at night. No tags, no XML, no separators. Six lines of exactly 128 characters, the kind of file that gets called legacy in a meeting before anyone has read it.
 
 These are the two lines that carry the credit:

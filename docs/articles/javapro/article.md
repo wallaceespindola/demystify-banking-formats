@@ -7,9 +7,11 @@
 
 ---
 
+**TL;DR:** A JDK-only Java 25 module parses CODA, MT940 and camt.053 into one `Statement` record, and JUnit 5 tests prove that the three parsers return equal results for the same bank movement.
+
 ## Abstract
 
-A Belgian bank can report the same account movement as a CODA file, an MT940 message or a camt.053 XML document: fixed-width text, tagged text and ISO 20022 XML. This article walks through a JDK-only Java 25 module that parses all three into one `Statement` record and proves with JUnit 5 that the results are equal: fixed positions and a pattern `switch` for CODA, the `:86:` dialect problem in MT940, XXE-safe DOM parsing for camt.053, and a pacs.008 to MT103 translator that reports what it loses.
+A Belgian bank can report the same account movement as a CODA file, an MT940 message or a camt.053 document. This article covers fixed positions and a pattern `switch` for CODA, the `:86:` dialect problem in MT940, XXE-safe DOM parsing for camt.053, and a pacs.008 to MT103 translator that reports what it loses.
 
 ---
 

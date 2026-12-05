@@ -23,6 +23,8 @@ Tags: ISO 20022, payments architecture, Swift MT, CBPR+, camt.053, PSD3, data mi
 
 ---
 
+**TL;DR:** Banking formats converged on ISO 20022 as one layered stack. Translating back to MT or fixed-width files loses data, usage rules decide whether a message is accepted, and PSD2 and PSD3 regulate account access rather than formats.
+
 ## Most writing on payment formats stops at one format
 
 Engineers who join a payments, treasury or ERP integration team meet a dense set of acronyms in the first week: ISO 20022, pain, pacs, camt, MT, MX, CBPR+, CGI-MP, CODA and PSD2. The material available tends to sit at one of two extremes. Vendor pages explain why a product supports "all formats", and usage guidelines run to hundreds of pages about a single message. Neither explains how the pieces relate.
