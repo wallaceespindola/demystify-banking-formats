@@ -1,4 +1,4 @@
-![Abstract banner with layered, converging data streams in deep blue and teal, suggesting several bank file formats flowing into one model](banner.png)
+![Abstract aurora ribbon of light in green and teal tones converging into one bright knot, with the words Parse once](banner.png)
 
 # Three statement formats, one Java model: parsing CODA, MT940 and camt.053 in Java 25
 

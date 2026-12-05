@@ -8,7 +8,7 @@ Meta description: ISO 20022, pacs, camt, MT, MX, CBPR+, CODA and PSD2 are layers
 
 *ISO 20022, MT, MX, CBPR+, CODA and PSD2 are not rival standards. They are layers, and history explains why they all still exist*
 
-![Banner for the article: abstract layered shapes suggesting a stack of banking message formats](banner.png)
+![Abstract aurora ribbon of light in orange and amber tones converging into one bright knot, with the words Layers, not rivals](banner.png)
 
 *By [Wallace Espindola](https://www.linkedin.com/in/wallaceespindola/), Solution Architect | [GitHub](https://github.com/wallaceespindola/)*
 

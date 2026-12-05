@@ -13,7 +13,7 @@ tags: [banking, iso-20022, camt053, java]
 
 ---
 
-![Banner for the Code and Coffee issue on keeping one bank statement model across CODA, MT940 and camt.053](banner.png)
+![Abstract aurora ribbon of light in violet tones converging into one bright knot, with the words Keep one model](banner.png)
 
 # Keep one statement model, whatever the bank sends
 

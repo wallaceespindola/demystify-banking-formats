@@ -9,7 +9,7 @@ Tags: iso-20022, banking, java, enterprise-integration, migration, design-patter
 
 # A canonical model for bank statement migration: CODA and MT940 to camt.053
 
-![Banner for an article on migrating bank statement formats behind one canonical model](banner.jpg)
+![Abstract aurora ribbon of light in pink and gold tones converging into one bright knot, with the words Side by side](banner.jpg)
 
 **TL;DR:** Migrate bank statements from CODA or MT940 to camt.053 behind one canonical model, then run old and new feeds in parallel with reconciliation gates.
 
