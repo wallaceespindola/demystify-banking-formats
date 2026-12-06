@@ -6,7 +6,7 @@ github: https://github.com/wallaceespindola
 description: pain, pacs, camt, MT, CODA and PSD2 APIs compared as integration contracts, by data capacity, identifiers, validation, versioning and place in the architecture.
 ---
 
-# Bank formats compared: a solution architect's view
+# Banking formats compared and demystified
 
 ![Abstract banner with light ribbons converging into one bright knot and the words Formats as contracts](banner.png)
 
