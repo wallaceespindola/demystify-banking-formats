@@ -93,6 +93,6 @@ Sources live in `docs/presentations/diagrams/`; run the commands from the repo r
 
 ---
 
-Author: Wallace Espindola, Solution Architect, <wallace.espindola@gmail.com>\
-LinkedIn: <https://www.linkedin.com/in/wallaceespindola/> | GitHub: <https://github.com/wallaceespindola/>\
+Author: Wallace Espindola, Solution Architect, <wallace.espindola@gmail.com><br>
+LinkedIn: <https://www.linkedin.com/in/wallaceespindola/> | GitHub: <https://github.com/wallaceespindola/><br>
 Repo: <https://github.com/wallaceespindola/demystify-banking-formats>

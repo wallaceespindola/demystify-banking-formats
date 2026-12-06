@@ -232,8 +232,8 @@ Have you run a statement migration with a parallel run, or did you cut over on a
 
 **Examples repository:** every example in this article (the `Statement` record, the CODA, MT940 and camt.053 parsers, the parser tests, the sample statement files and the diagrams) is in <https://github.com/wallaceespindola/demystify-banking-formats>.
 
-Need more tech insights?\
-Check out my GitHub, LinkedIn, and Speaker Deck.\
+Need more tech insights?<br>
+Check out my GitHub, LinkedIn, and Speaker Deck.<br>
 Happy coding!
 
 Wallace Espindola, Solution Architect
